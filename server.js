@@ -23,6 +23,7 @@
  *  GET  /api/gallery                   — Home page Gallery photos (optional ?category=)
  *  GET  /api/daily-lesson              — Daily lesson pulled from ssnet.org
  *  GET  /api/facebook-live             — Is the Facebook page live right now?
+ *  GET  /api/recent-sermon             — Newest video on the Facebook page
  *
  *  — Auth —
  *  POST /api/admin/login               — { password } -> { token }  (rate limited)
@@ -1690,12 +1691,126 @@ app.get('/api/facebook-live', async (req, res) => {
     };
     fbCache = { at: Date.now(), data };
     res.json(data);
-  } catch (err) {
-    console.error('GET /api/facebook-live:', err.message);
+  } catch {
+    console.error('GET /api/facebook-live: Facebook request failed');
     res.json({ live: false, configured: true });
   }
 });
 
+/* ═══════════════════════════════════════════════
+   RECENT SERMON
+   Newest video on the church Facebook Page.
+   Tries /videos first, then scans recent posts for a video attachment.
+   Cached for 10 minutes; serves the last good result if Facebook fails.
+═══════════════════════════════════════════════ */
+const SERMON_CACHE_TTL = 10 * 60 * 1000;
+let sermonCache = { at: 0, data: null };
+
+async function fbGraph(path, params, accessToken) {
+  const endpoint = new URL(`https://graph.facebook.com/v20.0/${path}`);
+  Object.entries(params).forEach(([k, v]) => endpoint.searchParams.set(k, v));
+  endpoint.searchParams.set('access_token', accessToken);
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error?.message || `HTTP ${response.status}`);
+  return payload;
+}
+
+function fbAbsolute(url) {
+  const absolute = new URL(url, 'https://www.facebook.com');
+  absolute.searchParams.delete('access_token');
+  return absolute.href;
+}
+
+app.get('/api/recent-sermon', async (req, res) => {
+  const pageId = process.env.FACEBOOK_PAGE_ID || '100091185906540';
+  const accessToken = process.env.FACEBOOK_ACCESS_TOKEN;
+
+  if (!accessToken) return res.status(503).json({ error: 'Facebook not configured' });
+
+  if (sermonCache.data && Date.now() - sermonCache.at < SERMON_CACHE_TTL) {
+    return res.json(sermonCache.data);
+  }
+
+  try {
+    const id = encodeURIComponent(pageId);
+    let found = null;
+    const safeErrorMessage = error => {
+      let message = error && typeof error.message === 'string' ? error.message : String(error);
+      [accessToken, encodeURIComponent(accessToken)].forEach(secret => {
+        if (secret) message = message.split(secret).join('[REDACTED]');
+      });
+      return message;
+    };
+
+    // Attempt 1: the page's videos edge
+    try {
+      const videos = await fbGraph(`${id}/videos`, {
+        fields: 'id,permalink_url,title,description,created_time',
+        limit: '1'
+      }, accessToken);
+      const v = Array.isArray(videos.data) ? videos.data[0] : null;
+      if (v?.id || v?.permalink_url) {
+        found = {
+          url: v.id
+            ? `https://www.facebook.com/watch/?v=${encodeURIComponent(v.id)}`
+            : fbAbsolute(v.permalink_url),
+          title: v.title || (v.description || '').split('\n')[0].trim().slice(0, 90),
+          createdAt: v.created_time || null
+        };
+        console.log('[recent-sermon] /videos succeeded');
+      } else {
+        console.warn('[recent-sermon] /videos failed: No video found');
+      }
+    } catch (e) {
+      console.warn('[recent-sermon] /videos failed:', safeErrorMessage(e));
+    }
+
+    // Attempt 2: scan recent posts for one with a video attachment
+    if (!found) {
+      try {
+        const posts = await fbGraph(`${id}/published_posts`, {
+          fields: 'permalink_url,message,created_time,attachments{type,url,title,target{id,url}}',
+          limit: '25'
+        }, accessToken);
+
+        for (const post of posts.data || []) {
+          const att = post.attachments?.data?.[0];
+          const isVideo = att && /video|reel/i.test(att.type || '');
+          if (isVideo && (att.target?.id || att.target?.url || att.url || post.permalink_url)) {
+            found = {
+              url: att.target?.id
+                ? `https://www.facebook.com/watch/?v=${encodeURIComponent(att.target.id)}`
+                : fbAbsolute(att.target?.url || att.url || post.permalink_url),
+              title: att.title || (post.message || '').split('\n')[0].trim().slice(0, 90),
+              createdAt: post.created_time || null
+            };
+            break;
+          }
+        }
+
+        if (found) {
+          console.log('[recent-sermon] published_posts succeeded');
+        } else {
+          console.warn('[recent-sermon] published_posts failed: No video attachment found');
+        }
+      } catch (e) {
+        console.warn('[recent-sermon] published_posts failed:', safeErrorMessage(e));
+        throw e;
+      }
+    }
+
+    if (!found) throw new Error('No video found');
+
+    const data = { ...found, title: found.title || 'Recent Sermon' };
+    sermonCache = { at: Date.now(), data };
+    res.json(data);
+  } catch (err) {
+    console.error('GET /api/recent-sermon failed');
+    if (sermonCache.data) return res.json(sermonCache.data);
+    res.status(502).json({ error: 'Could not load recent sermon' });
+  }
+});
 
 /* ═══════════════════════════════════════════════
    404 FOR UNKNOWN API ROUTES + ERROR HANDLING

@@ -34,6 +34,7 @@
    MOTION PREFERENCE — checked once, used everywhere
 ═══════════════════════════════════════════════ */
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SERMON_FALLBACK_PAGE_URL = 'https://www.facebook.com/profile.php?id=100091185906540';
 
 
 /* ═══════════════════════════════════════════════
@@ -51,6 +52,7 @@ function init() {
   initHero();            // §3
   initCounters();        // §4
   initGiveButton();      // §5
+  initRecentSermonModal();
   initPageTransitions(); // §8
   initGoldDividers();    // §9
   initToast();           // §10
@@ -534,7 +536,6 @@ function initCounters() {
    §5. GIVE BUTTON + MODAL
 ═══════════════════════════════════════════════ */
 function initGiveButton() {
-  const isCrusadePage = document.body.dataset.page === 'index';
   const rippleStyle = document.createElement('style');
   rippleStyle.textContent = `
     .btn-ripple { position: relative; overflow: hidden; }
@@ -564,70 +565,6 @@ function initGiveButton() {
       box-shadow: 0 32px 80px rgba(4,21,52,0.25);
     }
     #give-modal.active #give-modal-box { transform: translateY(0) scale(1); }
-    #give-modal.is-crusade { background: rgba(23,8,4,0.84); }
-    #give-modal.is-crusade #give-modal-box {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
-      max-width: 980px; height: min(760px, calc(100vh - 40px)); max-height: calc(100vh - 40px);
-      overflow: hidden; padding: 0; border: 1px solid rgba(255,255,255,0.45);
-      border-radius: 20px; background: #fffaf4;
-    }
-    .crusade-poster-wrap {
-      min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: #210d07;
-    }
-    .crusade-poster {
-      display: block; width: 100%; height: 100%; object-fit: contain;
-    }
-    .crusade-content {
-      position: relative; display: flex; flex-direction: column; justify-content: center;
-      padding: 48px 42px 40px; color: #28140e;
-    }
-    .crusade-eyebrow {
-      display: inline-flex; align-self: flex-start; align-items: center; gap: 7px;
-      padding: 7px 11px; border-radius: 999px; background: #f5e7d6;
-      color: #7b2b17; font-size: 11px; font-weight: 700; letter-spacing: 0;
-    }
-    .crusade-title {
-      margin: 18px 0 10px; color: #4d1a0f;
-      font-family: 'Playfair Display', serif; font-size: 38px; line-height: 1.08; font-weight: 700;
-    }
-    .crusade-subtitle {
-      margin: 0 0 22px; color: #79513f; font-size: 16px; line-height: 1.55;
-    }
-    .crusade-details {
-      display: grid; gap: 12px; margin-bottom: 22px; padding: 16px 18px;
-      border-left: 3px solid #ce6a25; background: #f8eee3;
-    }
-    .crusade-detail {
-      display: flex; align-items: center; gap: 12px;
-      color: #4d1a0f; font-size: 15px; font-weight: 700;
-    }
-    .crusade-detail .material-symbols-outlined { color: #aa4b20; font-size: 22px; }
-    .crusade-invite { margin: 0 0 22px; color: #79513f; font-size: 15px; line-height: 1.55; }
-    .crusade-cta {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      width: 100%; padding: 14px 18px; border-radius: 8px;
-      background: #8d2d17; color: #fff; text-decoration: none; font-weight: 700;
-      box-shadow: 0 8px 20px rgba(105,35,17,0.2); transition: background 0.2s, transform 0.2s;
-    }
-    .crusade-cta:hover { background: #68200f; transform: translateY(-1px); }
-    .crusade-cta:focus-visible { outline: 3px solid #d99a36; outline-offset: 3px; }
-    .crusade-welcome { margin: 13px 0 0; color: #987761; font-size: 12px; text-align: center; }
-    #give-modal.is-crusade .modal-close-give { z-index: 1; color: #4d1a0f; }
-    @media (max-width: 760px) {
-      #give-modal.is-crusade { padding: 12px; }
-      #give-modal.is-crusade #give-modal-box {
-        display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(190px, 31vh) auto;
-        width: 100%; max-width: 480px; height: auto; max-height: calc(100vh - 24px);
-        overflow-y: auto; border-radius: 16px;
-      }
-      .crusade-content { padding: 24px 24px 22px; }
-      .crusade-title { margin-top: 14px; font-size: 30px; }
-      .crusade-subtitle { margin-bottom: 16px; font-size: 15px; }
-      .crusade-details { gap: 9px; margin-bottom: 16px; padding: 12px 14px; }
-      .crusade-invite { margin-bottom: 16px; font-size: 14px; }
-      #give-modal.is-crusade .modal-close-give { background: rgba(255,250,244,0.94); }
-    }
     .modal-close-give {
       position: absolute; top: 16px; right: 16px;
       width: 36px; height: 36px; border-radius: 50%;
@@ -661,33 +598,10 @@ function initGiveButton() {
 
   const modal = document.createElement('div');
   modal.id = 'give-modal';
-  if (isCrusadePage) modal.classList.add('is-crusade');
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', isCrusadePage ? 'Watch and Be Ready Crusade' : 'Giving coming soon');
-  modal.innerHTML = isCrusadePage ? `
-    <div id="give-modal-box">
-      <button class="modal-close-give" aria-label="Close">✕</button>
-      <div class="crusade-poster-wrap">
-        <img class="crusade-poster" data-cloudinary-key="/images/poster.jpg" data-local-fallback="images/poster.jpg" alt="Watch and Be Ready Crusade, October 18 to 31, 2026, at Makeni Central SDA Church" loading="lazy" decoding="async" width="800" height="1200">
-      </div>
-      <div class="crusade-content">
-        <span class="crusade-eyebrow"><span class="material-symbols-outlined" aria-hidden="true">church</span>MAKENI CENTRAL SDA CHURCH PRESENTS</span>
-        <h2 class="crusade-title">Watch and Be Ready</h2>
-        <p class="crusade-subtitle">A special crusade for our whole community. Come and be part of it.</p>
-        <div class="crusade-details">
-          <div class="crusade-detail"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>18-31 October 2026</div>
-          <div class="crusade-detail"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Every evening, 17:30-20:00</div>
-        </div>
-        <p class="crusade-invite">Come one, come all. Everyone is welcome for evenings of worship, hope, and inspiration in Lusaka.</p>
-        <a class="crusade-cta" href="https://www.google.com/maps/dir/?api=1&destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined" aria-hidden="true">directions</span>
-          Find us at Makeni Central
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-        </a>
-        <p class="crusade-welcome">Bring your family and friends. We look forward to welcoming you.</p>
-      </div>
-    </div>` : `
+  modal.setAttribute('aria-label', 'Giving coming soon');
+  modal.innerHTML = `
     <div id="give-modal-box">
       <button class="modal-close-give" aria-label="Close">✕</button>
       <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#041534;margin-bottom:6px;">
@@ -717,6 +631,7 @@ function initGiveButton() {
 
   function isGiveButton(btn) {
     if (btn.closest('#give-modal')) return false;
+    if (btn.hasAttribute('data-recent-sermon')) return false;
     if (btn.classList.contains('desktop-give'))    return true;
     if (btn.classList.contains('mobile-give'))     return true;
     if (btn.classList.contains('mobile-give-btn')) return true;
@@ -729,6 +644,339 @@ function initGiveButton() {
     if (!isGiveButton(btn)) return;
     btn.dataset.giveWired = '1';
     btn.addEventListener('click', e => { e.preventDefault(); openGiveModal(); });
+  });
+}
+
+function initRecentSermonModal() {
+  const triggers = document.querySelectorAll('[data-recent-sermon]');
+  if (!triggers.length) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #recent-sermon-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(4,21,52,0.82); backdrop-filter: blur(6px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    #recent-sermon-modal.active { opacity: 1; visibility: visible; pointer-events: auto; }
+    #recent-sermon-modal .sermon-modal-box {
+      position: relative; box-sizing: border-box; min-width: 0;
+      width: min(960px, 100%); max-height: calc(100vh - 40px);
+      overflow: auto; padding: 48px 24px 24px; border-radius: 16px;
+      background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      transform: translateY(16px); transition: transform 0.2s ease;
+    }
+    #recent-sermon-modal.active .sermon-modal-box { transform: translateY(0); }
+    #recent-sermon-modal .sermon-modal-title {
+      margin: 0 48px 18px 0; color: #041534;
+      font: 700 24px/1.2 'Playfair Display', serif;
+    }
+    #recent-sermon-modal .sermon-video-title {
+      margin: -6px 0 16px; color: #334155; font: inherit;
+      font-size: 15px; font-weight: 500; line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    #recent-sermon-modal .sermon-video-frame {
+      width: 100%; max-width: 100%; min-width: 0;
+      aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+    }
+    #recent-sermon-modal .sermon-video-frame.is-page {
+      display: flex; align-items: center; justify-content: center;
+      height: min(60vh, 460px); min-height: 220px; aspect-ratio: auto;
+      background: #f1f5f9;
+    }
+    #recent-sermon-modal .sermon-video-frame iframe {
+      display: block; box-sizing: border-box; width: 100%; max-width: 100%;
+      height: 100%; border: 0;
+    }
+    #recent-sermon-modal .sermon-video-frame.is-page iframe {
+      width: min(500px, 100%); height: min(400px, calc(60vh - 56px));
+      min-height: 180px; flex: none;
+    }
+    #recent-sermon-modal .sermon-video-actions {
+      margin-top: 12px; text-align: center;
+    }
+    #recent-sermon-modal .sermon-watch-link {
+      color: #174ea6; font-weight: 600; text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #recent-sermon-modal .sermon-placeholder {
+      margin: 0; padding: 24px; color: #334155; line-height: 1.5;
+      background: #f1f5f9; border-radius: 8px;
+    }
+    #recent-sermon-modal .sermon-modal-close {
+      position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+      display: grid; place-items: center; border: 0; border-radius: 50%;
+      color: #041534; background: #eef2f7; font-size: 24px; cursor: pointer;
+    }
+    #recent-sermon-modal .sermon-modal-close:hover { background: #dce4ef; }
+    #recent-sermon-modal .sermon-modal-close:focus-visible {
+      outline: 3px solid #755b00; outline-offset: 2px;
+    }
+    @media (max-width: 600px) {
+      #recent-sermon-modal { padding: 12px; }
+      #recent-sermon-modal .sermon-modal-box {
+        max-height: calc(100vh - 24px); padding: 48px 12px 12px; border-radius: 12px;
+      }
+      #recent-sermon-modal .sermon-modal-title { margin-bottom: 12px; font-size: 20px; }
+      #recent-sermon-modal .sermon-video-frame.is-page {
+        height: min(60vh, 400px); min-height: 210px;
+      }
+      #recent-sermon-modal .sermon-video-frame.is-page iframe {
+        height: min(340px, calc(60vh - 64px)); min-height: 170px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #recent-sermon-modal, #recent-sermon-modal .sermon-modal-box { transition: none; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const modal = document.createElement('div');
+  modal.id = 'recent-sermon-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Sermons');
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="sermon-modal-box">
+      <button type="button" class="sermon-modal-close" aria-label="Close">×</button>
+      <h2 class="sermon-modal-title">Sermons</h2>
+      <p class="sermon-video-title" hidden></p>
+      <div class="sermon-video-frame"></div>
+      <div class="sermon-video-actions" hidden></div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  const closeButton = modal.querySelector('.sermon-modal-close');
+  const videoFrame = modal.querySelector('.sermon-video-frame');
+  const videoTitle = modal.querySelector('.sermon-video-title');
+  const videoActions = modal.querySelector('.sermon-video-actions');
+  let previousOverflow = '';
+  let lastTrigger = null;
+  let requestId = 0;
+  let controller = null;
+  let playerLoadTimeout = null;
+
+  function getFacebookUrl(value, allowWatch = false) {
+    try {
+      const url = new URL(value);
+      const host = url.hostname.toLowerCase();
+      const allowedHosts = allowWatch
+        ? ['facebook.com', 'www.facebook.com', 'web.facebook.com', 'm.facebook.com', 'fb.watch']
+        : ['facebook.com', 'www.facebook.com', 'web.facebook.com', 'm.facebook.com'];
+      if (url.protocol !== 'https:' || !allowedHosts.includes(host)) {
+        return null;
+      }
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function normalizeFacebookVideoUrl(value) {
+    const validUrl = getFacebookUrl(value, true);
+    if (!validUrl) return null;
+
+    const url = new URL(validUrl);
+    const pathVideoId = url.pathname.match(/\/(?:videos?|reel)\/(?:[^/]+\/)?(\d+)(?:\/|$)/i);
+    const videoId = url.searchParams.get('v') || pathVideoId?.[1];
+    if (!videoId) return url.href;
+
+    const normalized = new URL('https://www.facebook.com/watch/');
+    normalized.searchParams.set('v', videoId);
+    return normalized.href;
+  }
+
+  function setWatchLink(url) {
+    videoActions.replaceChildren();
+    const link = document.createElement('a');
+    link.className = 'sermon-watch-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Watch on Facebook';
+    videoActions.appendChild(link);
+    videoActions.hidden = false;
+  }
+
+  function clearPlayerLoadTimeout() {
+    if (playerLoadTimeout !== null) {
+      window.clearTimeout(playerLoadTimeout);
+      playerLoadTimeout = null;
+    }
+  }
+
+  function showMessage(message) {
+    const placeholder = document.createElement('p');
+    placeholder.className = 'sermon-placeholder';
+    placeholder.setAttribute('role', 'status');
+    placeholder.textContent = message;
+    videoFrame.classList.remove('is-page');
+    videoFrame.replaceChildren(placeholder);
+    videoActions.replaceChildren();
+    videoActions.hidden = true;
+  }
+
+  function showPagePlugin(videoUrl = null) {
+    clearPlayerLoadTimeout();
+    const pageUrl = getFacebookUrl(SERMON_FALLBACK_PAGE_URL);
+    if (!pageUrl) {
+      showMessage('Sermons are temporarily unavailable. Please visit the church Facebook Page.');
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    const pluginUrl = new URL('https://www.facebook.com/plugins/page.php');
+    pluginUrl.searchParams.set('href', pageUrl);
+    pluginUrl.searchParams.set('tabs', 'timeline');
+    pluginUrl.searchParams.set('width', '500');
+    pluginUrl.searchParams.set('height', '400');
+    pluginUrl.searchParams.set('small_header', 'true');
+    pluginUrl.searchParams.set('adapt_container_width', 'true');
+    pluginUrl.searchParams.set('hide_cover', 'false');
+    pluginUrl.searchParams.set('show_facepile', 'false');
+    iframe.src = pluginUrl.href;
+    iframe.title = 'Makeni Central SDA Church Facebook Page';
+    iframe.loading = 'lazy';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    videoFrame.classList.add('is-page');
+    videoFrame.replaceChildren(iframe);
+    setWatchLink(videoUrl || pageUrl);
+  }
+
+  function showVideoPlayer(videoUrl, currentRequestId) {
+    const iframe = document.createElement('iframe');
+    const pluginUrl = new URL('https://www.facebook.com/plugins/video.php');
+    pluginUrl.searchParams.set('href', videoUrl);
+    pluginUrl.searchParams.set('show_text', 'false');
+    pluginUrl.searchParams.set('autoplay', 'true');
+    pluginUrl.searchParams.set('width', '1280');
+    pluginUrl.searchParams.set('height', '720');
+    iframe.src = pluginUrl.href;
+    iframe.title = videoTitle.textContent
+      ? `${videoTitle.textContent} — Makeni Central SDA Church`
+      : 'Sermon video from Makeni Central SDA Church';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.addEventListener('load', clearPlayerLoadTimeout, { once: true });
+    iframe.addEventListener('error', () => {
+      if (currentRequestId === requestId && videoFrame.contains(iframe)) {
+        showPagePlugin(videoUrl);
+      }
+    }, { once: true });
+
+    videoFrame.classList.remove('is-page');
+    videoFrame.replaceChildren(iframe);
+    setWatchLink(videoUrl);
+    playerLoadTimeout = window.setTimeout(() => {
+      if (currentRequestId === requestId && videoFrame.contains(iframe)) {
+        showPagePlugin(videoUrl);
+      }
+    }, 12000);
+  }
+
+  async function loadSermon(currentRequestId, currentController) {
+    try {
+      const response = await fetch('/api/recent-sermon', {
+        headers: { Accept: 'application/json' },
+        signal: currentController.signal,
+      });
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+      console.log('[recent-sermon] HTTP status:', response.status, 'URL:', data?.url || '(none)');
+      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      if (!data) throw new Error('Invalid response from recent-sermon endpoint');
+
+      const videoUrl = normalizeFacebookVideoUrl(data.url);
+      if (!videoUrl) throw new Error('Invalid sermon video URL');
+      if (currentRequestId !== requestId || !modal.classList.contains('active')) return;
+
+      videoTitle.textContent = typeof data.title === 'string' ? data.title.trim() : '';
+      videoTitle.hidden = !videoTitle.textContent;
+      showVideoPlayer(videoUrl, currentRequestId);
+    } catch (error) {
+      if (error.name === 'AbortError' || currentRequestId !== requestId ||
+          !modal.classList.contains('active')) return;
+      console.warn('[recent-sermon] Using Page plugin fallback:', error.message);
+      videoTitle.hidden = true;
+      videoTitle.textContent = '';
+      showPagePlugin();
+    }
+  }
+
+  function openModal(trigger) {
+    if (!modal.classList.contains('active')) {
+      previousOverflow = document.body.style.overflow;
+    }
+    if (controller) controller.abort();
+    controller = new AbortController();
+    const currentRequestId = ++requestId;
+    lastTrigger = trigger;
+    document.body.style.overflow = 'hidden';
+    clearPlayerLoadTimeout();
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    videoTitle.hidden = true;
+    videoTitle.textContent = '';
+    videoActions.replaceChildren();
+    videoActions.hidden = true;
+    showMessage('Loading the latest sermon…');
+    closeButton.focus();
+    loadSermon(currentRequestId, controller);
+  }
+
+  function closeModal() {
+    if (!modal.classList.contains('active')) return;
+    requestId++;
+    if (controller) controller.abort();
+    controller = null;
+    clearPlayerLoadTimeout();
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    videoFrame.replaceChildren();
+    videoFrame.classList.remove('is-page');
+    videoTitle.hidden = true;
+    videoTitle.textContent = '';
+    videoActions.replaceChildren();
+    videoActions.hidden = true;
+    document.body.style.overflow = previousOverflow;
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+  }
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', () => openModal(trigger));
+  });
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (!modal.classList.contains('active')) return;
+    if (event.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusable = modal.querySelectorAll('button:not([disabled]), iframe, [href], [tabindex]:not([tabindex="-1"])');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 
