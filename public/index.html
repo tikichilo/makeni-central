@@ -11,7 +11,23 @@
 <meta property="og:description" content="A Sanctuary of Hope, A Community of Grace — join us this Sabbath in Lusaka, Zambia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mccadventist.org/">
-<meta property="og:image" content="https://mccadventist.org/images/ch1.jpg" data-cloudinary-key="/images/ch1.jpg">
+<meta property="og:image" content="https://mccadventist.org/slideshow/ch1.jpg" data-cloudinary-key="/slideshow/ch1.jpg">
+<style>
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: -80px;
+    z-index: 9999;
+    background: #041534;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus { top: 16px; }
+</style>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="js/Tailwind-config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
@@ -1293,6 +1309,8 @@
 
 <body data-page="index" class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <!-- ══════════════ TOP NAV ══════════════ -->
 <header id="main-header" class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b-2 border-secondary-container shadow-sm">
   <div class="nav-inner relative flex items-center justify-between px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
@@ -1303,7 +1321,7 @@
     </button>
 
     <!-- Brand -->
-    <a href="#" class="nav-brand flex items-center gap-4 md:static md:transform-none no-underline" aria-label="Makeni Central SDA — Home">
+    <a href="index.html" class="nav-brand flex items-center gap-4 md:static md:transform-none no-underline" aria-label="Makeni Central SDA — Home">
       <div class="logo-badge">
         <img alt="Makeni Central SDA Logo" data-cloudinary-key="/sda.png" data-local-fallback="sda.png"/>
       </div>
@@ -1314,7 +1332,7 @@
     <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
 
       <div class="nav-item">
-        <a class="font-label-md text-label-md active" href="#" aria-current="page">Home</a>
+        <a class="font-label-md text-label-md active" href="index.html" aria-current="page">Home</a>
       </div>
 
       <div class="nav-item">
@@ -1394,7 +1412,7 @@
 <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
   <div class="mobile-drawer-inner">
     <nav aria-label="Mobile navigation">
-      <a class="active" href="#" aria-current="page"><span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>Home</a>
+      <a class="active" href="index.html" aria-current="page"><span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>Home</a>
 
       <div class="accordion-item">
         <button class="accordion-trigger" aria-expanded="false">
@@ -1460,7 +1478,7 @@
   </div>
 </div>
 
-<main class="pt-20">
+<main id="main-content" class="pt-20">
 
 <!-- ══════════════ HERO ══════════════ -->
   <section class="relative h-[85vh] w-full overflow-hidden flex items-center justify-center" aria-label="Welcome hero">
@@ -1500,10 +1518,9 @@
         </button>
       </div>
     </div>
-  </section>
-  
+
     <!-- Scroll indicator -->
-    <a href="#announcements" class="scroll-indicator text-on-primary/70 hover:text-on-primary transition-colors" aria-label="Scroll down">
+    <a href="#announcements" class="scroll-indicator text-on-primary/70 hover:text-on-primary transition-colors" aria-label="Scroll to announcements">
       <span class="material-symbols-outlined" style="font-size:32px;">keyboard_arrow_down</span>
     </a>
   </section>
@@ -1702,17 +1719,17 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
-          <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">music_note</span>
+          <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">menu_book</span>
           <div>
-            <h3 class="font-label-md text-label-md text-on-primary/80">Song Service</h3>
-            <time class="font-title-lg text-title-lg text-on-primary" datetime="10:30">10:30 AM</time>
+            <h3 class="font-label-md text-label-md text-on-primary/80">Sabbath School</h3>
+            <time class="font-title-lg text-title-lg text-on-primary" datetime="09:00">09:00 AM</time>
           </div>
         </div>
         <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
           <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">campaign</span>
           <div>
-            <h3 class="font-label-md text-label-md text-on-primary/80">Sermon</h3>
-            <time class="font-title-lg text-title-lg text-on-primary" datetime="11:30">11:30 AM</time>
+            <h3 class="font-label-md text-label-md text-on-primary/80">Divine Service</h3>
+            <time class="font-title-lg text-title-lg text-on-primary" datetime="11:00">11:00 AM</time>
           </div>
         </div>
         <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
@@ -1777,7 +1794,7 @@
           </div>
           <div>
             <h5 class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-1">Physical Address</h5>
-            <p class="font-body-md text-body-md text-on-surface-variant">Plot 123, Makeni Road, Lusaka, Zambia</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Makeni Road, Lusaka, Zambia</p>
           </div>
         </div>
 
@@ -1989,13 +2006,13 @@
           <div class="service-option-check"></div>
         </button>
 
-        <button class="service-option" data-service="Friday Vespers" data-time="17:40 PM" data-start="17:40" data-end="19:00" aria-pressed="false">
+        <button class="service-option" data-service="Friday Vespers" data-time="05:30 PM" data-start="17:30" data-end="19:00" aria-pressed="false">
           <div class="service-option-icon">
             <span class="material-symbols-outlined">wb_twilight</span>
           </div>
           <div>
             <div class="service-option-label">Friday Vespers</div>
-            <div class="service-option-time">17:40 PM · Evening worship</div>
+            <div class="service-option-time">05:30 PM · Evening worship</div>
           </div>
           <div class="service-option-check"></div>
         </button>
@@ -2132,7 +2149,7 @@
 
         <div class="visit-note" style="margin-top:8px;margin-bottom:20px;">
           <span class="material-symbols-outlined">info</span>
-          <span>The church is at Plot 123, Makeni Road, Lusaka. <a href="https://www.google.com/maps/dir/?api=1&destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener" style="color:#755b00;font-weight:600;">Get directions →</a></span>
+          <span>The church is on Makeni Road, Lusaka. <a href="https://www.google.com/maps/dir/?api=1&destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener" style="color:#755b00;font-weight:600;">Get directions →</a></span>
         </div>
 
         <div style="display:flex;gap:10px;">
@@ -2579,7 +2596,7 @@
      param so it also displays the event in the visitor's local time
      instead of silently assuming UTC or Lusaka time.
   ── */
-  const CHURCH_ADDRESS = 'Plot 123, Makeni Road, Lusaka, Zambia';
+  const CHURCH_ADDRESS = 'Makeni Road, Lusaka, Zambia';
   const CHURCH_NAME     = 'Makeni Central SDA Church';
 
   // The visitor's device timezone, e.g. "Africa/Lusaka", "Europe/London".

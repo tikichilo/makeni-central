@@ -189,7 +189,6 @@ async function funcInit() {
   await window.cloudinaryImageMapReady;
   initHeroSlideshow(); // index.html
   initFundTracker();   // building.html
-  initStories();       // kids.html
   initLeadersGrid();   // leaders.html
   initYouthBoard();    // §16 — youth.html only
 
