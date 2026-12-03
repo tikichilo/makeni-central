@@ -80,6 +80,33 @@
     z-index: 1;
   }
 
+  .hero-zone {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    background: rgba(4,21,52,0.48);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .hero-zone[hidden],
+  .hero-dots[hidden] { display: none; }
+  .hero-zone:hover {
+    transform: translateY(-50%) scale(1.06);
+    background: rgba(4,21,52,0.78);
+  }
+  .hero-zone-prev { left: clamp(16px, 4vw, 56px); }
+  .hero-zone-next { right: clamp(16px, 4vw, 56px); }
+  .hero-zone .material-symbols-outlined { font-size: 24px; }
+
   @keyframes kenBurns {
     0%   { transform: scale(1);    }
     100% { transform: scale(1.08); }
@@ -1488,9 +1515,13 @@
     <!-- Overlay -->
     <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(4,21,52,0.55) 0%, rgba(4,21,52,0.35) 60%, rgba(4,21,52,0.65) 100%);"></div>
 
-    <!-- Invisible left/right click zones (desktop) — swipe handles mobile -->
-    <button type="button" class="hero-zone hero-zone-prev" aria-label="Previous slide"></button>
-    <button type="button" class="hero-zone hero-zone-next" aria-label="Next slide"></button>
+    <!-- Slideshow controls; swiping is also supported on touch screens. -->
+    <button type="button" class="hero-zone hero-zone-prev" aria-label="Previous slide" aria-controls="hero-slideshow" hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+    <button type="button" class="hero-zone hero-zone-next" aria-label="Next slide" aria-controls="hero-slideshow" hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
 
     <!-- Content -->
     <div class="hero-content relative z-10 text-center px-margin-mobile">
@@ -1518,6 +1549,8 @@
         </button>
       </div>
     </div>
+
+    <div id="hero-dots" class="hero-dots" role="group" aria-label="Choose a hero slide" hidden></div>
 
     <!-- Scroll indicator -->
     <a href="#announcements" class="scroll-indicator text-on-primary/70 hover:text-on-primary transition-colors" aria-label="Scroll to announcements">
@@ -2207,22 +2240,13 @@
       instead — visitors who downloaded the .ics file saw a
       raw "\n" (or "\\n") printed in their event description
       rather than a line break. Now uses real newlines.
-   2. initHeroSwipe(...) used to be called at the very bottom
-      of the file, outside DOMContentLoaded — it ran the
-      instant the script was parsed. If this script tag isn't
-      literally the last thing before </body>, .hero-slideshow
-      doesn't exist yet, querySelector returns null, and swipe
-      silently never gets wired up (same class of bug as the
-      loadTheme() issue above). It's now started inside
-      DOMContentLoaded like everything else.
-   3. Added a document.readyState check so the init sequence
+   2. Added a document.readyState check so the init sequence
       still runs if this script ever loads after
       DOMContentLoaded has already fired (e.g. injected
       dynamically or moved later in the page) — previously it
       would just never fire in that case.
-   4. Guarded the swipe handlers against prevSlide/nextSlide
-      not being defined yet, so a missing/renamed global can't
-      throw and silently break swipe.
+   3. Hero slideshow controls, dots, and swipe handling are
+      wired by func.js alongside the slideshow state.
 ══════════════════════════════════════════════════════ */
 (function () {
 
@@ -2483,57 +2507,6 @@
     restartAnnounceTimer();
   }
 
-  /* ──────────────────────────────────────────────
-     HERO SLIDESHOW SWIPE
-  ────────────────────────────────────────────── */
-
-  // Swipe left/right, no buttons.
-  function initHeroSwipe(containerEl, { onPrev, onNext }) {
-    if (!containerEl) return;
-
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-    const SWIPE_THRESHOLD = 40;   // min px horizontal distance to count as a swipe
-    const DIRECTION_LOCK  = 1.2;  // horizontal must beat vertical by this ratio (avoids hijacking page-scroll)
-
-    containerEl.addEventListener('touchstart', function (e) {
-      const t = e.touches[0];
-      startX = t.clientX;
-      startY = t.clientY;
-      tracking = true;
-    }, { passive: true });
-
-    containerEl.addEventListener('touchend', function (e) {
-      if (!tracking) return;
-      tracking = false;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - startX;
-      const dy = t.clientY - startY;
-
-      if (Math.abs(dx) < SWIPE_THRESHOLD) return;
-      if (Math.abs(dx) < Math.abs(dy) * DIRECTION_LOCK) return; // mostly vertical → ignore, let page scroll
-
-      if (dx < 0) { if (typeof onNext === 'function') onNext(); }
-      else        { if (typeof onPrev === 'function') onPrev(); }
-    }, { passive: true });
-  }
-
-  function wireHeroSwipe() {
-    // prevSlide/nextSlide are expected to be defined globally elsewhere
-    // (e.g. sda.js). Guard so a missing/renamed function can't throw.
-    initHeroSwipe(document.querySelector('.hero-slideshow'), {
-      onPrev: function () {
-        if (typeof window.prevSlide === 'function') window.prevSlide();
-        else console.warn('[index] prevSlide() is not defined — hero swipe-right had nothing to call.');
-      },
-      onNext: function () {
-        if (typeof window.nextSlide === 'function') window.nextSlide();
-        else console.warn('[index] nextSlide() is not defined — hero swipe-left had nothing to call.');
-      }
-    });
-  }
-
   /* Run all inits once the DOM is ready.
      Each call is wrapped in its own try/catch so that if any single
      loader throws (missing element, bad API response, future typo,
@@ -2545,7 +2518,6 @@
     try { loadLesson(); }        catch (e) { console.warn('[index] loadLesson failed:', e); }
     try { loadAnnouncements(); } catch (e) { console.warn('[index] loadAnnouncements failed:', e); }
     try { initVisitPlanner(); }  catch (e) { console.warn('[index] initVisitPlanner failed:', e); }
-    try { wireHeroSwipe(); }     catch (e) { console.warn('[index] wireHeroSwipe failed:', e); }
   }
 
   // If DOMContentLoaded already fired (e.g. this script was injected or

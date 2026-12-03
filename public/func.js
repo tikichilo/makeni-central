@@ -236,7 +236,7 @@ async function initHeroSlideshow() {
 
   if (dotsWrap) {
     dotsWrap.innerHTML = images.map(function (_, i) {
-      return '<button class="hero-dot' + (i === 0 ? ' active' : '') + '" role="tab" aria-selected="' + (i === 0) + '" aria-label="Slide ' + (i + 1) + '"></button>';
+      return '<button type="button" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-pressed="' + (i === 0) + '" aria-label="Show slide ' + (i + 1) + '"></button>';
     }).join('');
   }
 
@@ -269,19 +269,24 @@ async function initHeroSlideshow() {
   let current     = 0;
   let timer       = null;
   let resumeTimer = null;
+  const previousButton = section && section.querySelector('.hero-zone-prev');
+  const nextButton = section && section.querySelector('.hero-zone-next');
 
   function goTo(index) {
+    const nextIndex = (index + slides.length) % slides.length;
+    if (nextIndex === current) return;
+
     slides[current].classList.remove('active');
     slides[current].classList.add('prev');
     if (dots[current]) {
       dots[current].classList.remove('active');
-      dots[current].setAttribute('aria-selected', 'false');
+      dots[current].setAttribute('aria-pressed', 'false');
     }
 
     const leaving = slides[current];
     setTimeout(() => leaving.classList.remove('prev'), 1300);
 
-    current = (index + slides.length) % slides.length;
+    current = nextIndex;
     prepareSlide(current, false);
     const incoming = slides[current];
     incoming.style.animation = 'none';
@@ -291,13 +296,19 @@ async function initHeroSlideshow() {
 
     if (dots[current]) {
       dots[current].classList.add('active');
-      dots[current].setAttribute('aria-selected', 'true');
+      dots[current].setAttribute('aria-pressed', 'true');
     }
 
     if (slides.length > 1) prepareSlide((current + 1) % slides.length, false);
   }
 
   function next() { goTo(current + 1); }
+  function navigateManually(index) {
+    stopAuto();
+    clearTimeout(resumeTimer);
+    goTo(index);
+    resumeTimer = setTimeout(startAuto, RESUME_DELAY);
+  }
 
   // No point auto-rotating a single slide (or hammering setInterval
   // if the folder ever ends up with just one photo in it).
@@ -307,23 +318,52 @@ async function initHeroSlideshow() {
   dots.forEach((dot, i) => {
     dot.addEventListener('click', () => {
       if (i === current) return;
-      stopAuto();
-      clearTimeout(resumeTimer);
-      goTo(i);
-      resumeTimer = setTimeout(startAuto, RESUME_DELAY);
+      navigateManually(i);
     });
   });
 
   if (section) {
+    if (slides.length <= 1) {
+      if (previousButton) previousButton.hidden = true;
+      if (nextButton) nextButton.hidden = true;
+      if (dotsWrap) dotsWrap.hidden = true;
+    } else {
+      if (previousButton) previousButton.hidden = false;
+      if (nextButton) nextButton.hidden = false;
+      if (dotsWrap) dotsWrap.hidden = false;
+      if (previousButton) previousButton.addEventListener('click', () => navigateManually(current - 1));
+      if (nextButton) nextButton.addEventListener('click', () => navigateManually(current + 1));
+
+      let touchStart = null;
+      section.addEventListener('touchstart', event => {
+        if (event.target.closest('button, a')) {
+          touchStart = null;
+          return;
+        }
+        const touch = event.touches[0];
+        touchStart = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+
+      section.addEventListener('touchend', event => {
+        if (!touchStart) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStart.x;
+        const dy = touch.clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        navigateManually(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      section.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        navigateManually(current + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+    }
+
     section.addEventListener('mouseenter', stopAuto);
     section.addEventListener('mouseleave', startAuto);
   }
-
-  document.addEventListener('keydown', e => {
-    if (!section) return;
-    if (e.key === 'ArrowRight') { stopAuto(); goTo(current + 1); clearTimeout(resumeTimer); resumeTimer = setTimeout(startAuto, RESUME_DELAY); }
-    if (e.key === 'ArrowLeft')  { stopAuto(); goTo(current - 1); clearTimeout(resumeTimer); resumeTimer = setTimeout(startAuto, RESUME_DELAY); }
-  });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   startAuto();
