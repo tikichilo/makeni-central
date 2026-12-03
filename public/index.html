@@ -112,10 +112,9 @@
     100% { transform: scale(1.08); }
   }
 
-  /* Reserves clearance below the button row so a big logo doesn't
-     push content low enough to collide with the dots/chevron */
+  /* Keep the copy clear of the slideshow dots and scroll cue. */
   .hero-content {
-    padding-bottom: 64px;
+    padding-bottom: 32px;
   }
 
   /* Slideshow dot indicators */
@@ -155,7 +154,7 @@
     animation: fadeUp 0.8s 0.35s ease both;
   }
 
-  /* NOTE: this page's hero has its own 4-step stagger, distinct from
+  /* NOTE: this page's hero has its own stagger, distinct from
      the generic 3-step one in sda-shared.css (which is meant for
      building.html). Both reference the same @keyframes fadeUp
      (already defined once in sda-shared.css), but these
@@ -163,7 +162,6 @@
   .hero-h1   { animation: fadeUp 0.8s 0.2s ease both; }
   .hero-div  { animation: fadeUp 0.8s 0.55s ease both; }
   .hero-p    { animation: fadeUp 0.8s 0.8s ease both; }
-  .hero-cta  { animation: fadeUp 0.8s 1.05s ease both; }
 
   /* ── Scroll-down chevron ── */
   @keyframes bounce {
@@ -186,7 +184,6 @@
        on short/landscape screens where 85vh comes out small. */
   @media (max-height: 560px) {
     .hero-logo   { width: 96px; height: 96px; }
-    .hero-content { padding-bottom: 44px; }
     .hero-dots   { bottom: 40px; }
     .scroll-indicator { bottom: 14px; }
   }
@@ -1100,12 +1097,6 @@
   .h-\[85vh\]         { height: 72vh !important; min-height: 480px !important; }
   .p-10               { padding: 24px !important; }
   .gap-10             { gap: 24px !important; }
-  /* NOTE: sda-shared.css already stacks .hero-cta below 360px — this
-     widens the same effect up to 480px. Kept as-is rather than
-     silently narrowing the range; worth deciding which breakpoint
-     is actually intended and consolidating later. */
-  .hero-cta           { flex-direction: column !important; width: 100% !important; }
-  .hero-cta > *       { width: 100% !important; text-align: center !important; }
 }
 
 /* ═══════════════════════════════════════════
@@ -1539,15 +1530,6 @@
       <p class="hero-p text-on-primary/90 font-body-lg text-body-lg max-w-2xl mx-auto italic">
         "A Sanctuary of Hope, A Community of Grace."
       </p>
-      <div class="hero-cta flex flex-wrap gap-4 justify-center mt-10">
-        <!-- Now opens the visit planner modal -->
-        <button
-          type="button"
-          id="hero-visit-btn"
-          class="bg-secondary-container text-on-secondary-container px-7 py-3 rounded-xl font-label-md text-label-md hover:bg-secondary-fixed transition-all active:scale-95">
-          Join Us This Sabbath
-        </button>
-      </div>
     </div>
 
     <div id="hero-dots" class="hero-dots" role="group" aria-label="Choose a hero slide" hidden></div>
@@ -2912,11 +2894,9 @@
       if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
     });
 
-    /* ── Wire "Plan Your Visit" + "Join Us This Sabbath" buttons ── */
+    /* ── Wire the "Plan Your Visit" button ── */
     var planBtn  = document.getElementById('plan-visit-btn');
-    var heroBtn  = document.getElementById('hero-visit-btn');
     if (planBtn) planBtn.addEventListener('click', openModal);
-    if (heroBtn) heroBtn.addEventListener('click', openModal);
 
     // Expose globally in case needed
     window.openVisitModal  = openModal;
