@@ -269,8 +269,6 @@ async function initHeroSlideshow() {
   let current     = 0;
   let timer       = null;
   let resumeTimer = null;
-  const previousButton = section && section.querySelector('.hero-zone-prev');
-  const nextButton = section && section.querySelector('.hero-zone-next');
 
   function goTo(index) {
     const nextIndex = (index + slides.length) % slides.length;
@@ -324,15 +322,9 @@ async function initHeroSlideshow() {
 
   if (section) {
     if (slides.length <= 1) {
-      if (previousButton) previousButton.hidden = true;
-      if (nextButton) nextButton.hidden = true;
       if (dotsWrap) dotsWrap.hidden = true;
     } else {
-      if (previousButton) previousButton.hidden = false;
-      if (nextButton) nextButton.hidden = false;
       if (dotsWrap) dotsWrap.hidden = false;
-      if (previousButton) previousButton.addEventListener('click', () => navigateManually(current - 1));
-      if (nextButton) nextButton.addEventListener('click', () => navigateManually(current + 1));
 
       let touchStart = null;
       section.addEventListener('touchstart', event => {
