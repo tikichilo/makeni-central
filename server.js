@@ -554,7 +554,7 @@ const Visit = mongoose.model('Visit', visitSchema);
 
 
 // Allowed values, kept in sync with the service buttons in index.html
-const VISIT_SERVICES = ['Sabbath School', 'Divine Service', 'Bible Study', 'Full Day'];
+const VISIT_SERVICES = ['Friday Vespers', 'Sabbath School', 'Divine Service', 'Bible Study', 'Full Day'];
 const VISIT_NEEDS     = ['prayer', 'welcome', 'kids', 'transport'];
 
 

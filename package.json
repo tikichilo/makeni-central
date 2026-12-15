@@ -5,7 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "migrate-images": "node migrate-images.js"
+    "migrate-images": "node migrate-images.js",
+    "build": "tailwindcss -c tailwind.config.js -i src/utility.css -o public/assets/utility.css --minify",
+    "preview": "node preview.cjs",
+    "test": "node --test test/preview.test.cjs"
   },
   "repository": {
     "type": "git",
@@ -28,5 +31,10 @@
     "hpp": "^0.2.3",
     "mongoose": "^8.15.1",
     "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "tailwindcss": "^3.4.17"
   }
 }

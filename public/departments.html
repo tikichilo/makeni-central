@@ -1,21 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="fonts/newsreader.woff2">
+<link rel="stylesheet" href="assets/utility.css">
 <title>Departments — Makeni Central Seventh-day Adventist Church</title>
 <meta name="description" content="Explore all ministries and departments at Makeni Central Seventh-day Adventist Church in Lusaka, Zambia — from Sabbath School to youth clubs to community outreach.">
 <link rel="canonical" href="https://mccadventist.org/departments.html">
-<meta property="og:title" content="Ministries & Departments — Makeni Central Seventh-day Adventist Church">
+<meta property="og:title" content="Ministries &amp; Departments — Makeni Central Seventh-day Adventist Church">
 <meta property="og:description" content="Every ministry is a door into service. Choose one to learn what it does, who leads it, and how you can get involved.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mccadventist.org/departments.html">
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="js/Tailwind-config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="sda-shared.css"/>
+
+
+
+
+<link rel="stylesheet" href="sda-shared.css">
 
 <style>
   :root{
@@ -83,7 +84,7 @@
   }
   .hero h1{
     position:relative;
-    font-family:'Playfair Display', serif;
+    font-family:'Newsreader', serif;
     font-weight:700;
     font-size:clamp(34px, 5vw, 54px);
     line-height:1.08;
@@ -177,7 +178,7 @@
 
   .dept-copy{ flex:1; }
   .dept-name{
-    font-family:'Playfair Display', serif;
+    font-family:'Newsreader', serif;
     font-weight:600;
     font-size:18.5px;
     color:var(--navy);
@@ -250,19 +251,60 @@
   }
 </style>
 
-<script src="/image-map.js" defer></script>
-</head>
-<body>
+<script src="/image-map.js?v=makeni2" defer=""></script>
 
-  <header class="hero">
+<link rel="stylesheet" href="assets/makeni.css">
+<script src="assets/navigation.js?v=makeni2" defer=""></script>
+</head>
+<body data-page="departments" class="mc-page"><a class="mc-skip" href="#main-content">Skip to content</a>
+<header id="main-header" class="mc-header">
+  <div class="mc-row mc-inner">
+    <a class="mc-brand" href="index.html" aria-label="Makeni Central Seventh-day Adventist Church home"><img alt="" width="51" height="46" src="assets/mark.png"><span>Makeni Central<small>Seventh-day Adventist Church</small></span></a>
+    <nav id="mc-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+<details><summary>About<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="index.html#mission">Our mission</a>
+<a href="beliefs.html">Our beliefs</a>
+<a href="leaders.html">Church leaders</a>
+<a href="building.html">New building</a>
+<a href="index.html#find-us">Visit &amp; contact</a>
+<a href="#resources">Adventist resources</a></div></details>
+<details class="mc-current"><summary>Ministries<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="departments.html" aria-current="page">All departments</a>
+<a href="kids.html">Children’s ministry</a>
+<a href="dorcus.html">Dorcas ministry</a>
+<a href="sabbath-school.html">Sabbath School</a>
+<a href="prayer-ministries.html">Prayer ministries</a>
+<a href="music-ministries.html">Music ministries</a></div></details>
+<details><summary>Youth<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="adventurers.html">Adventurer Club</a>
+<a href="pathfinders.html">Pathfinder Club</a>
+<a href="ay.html">Adventist Youth</a>
+<a href="youth-ministries.html">Youth ministries</a>
+<a href="youth.html#discussion">Discussion board</a></div></details>
+<a href="news.html">News</a>
+<a href="index.html#gallery">Gallery</a>
+      <button type="button" data-recent-sermon="" class="mc-watch-nav"><span class="material-symbols-outlined" aria-hidden="true">play_circle</span>Sermons</button>
+    </nav>
+    <div class="mc-tools">
+      <button type="button" id="mc-search-btn" aria-label="Search this site" aria-haspopup="dialog"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+      <a class="mc-btn mc-btn-gold" href="index.html#visit" data-plan="">Plan a visit <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+      <button type="button" id="mc-menu" aria-expanded="false" aria-controls="mc-nav" aria-label="Open menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+    </div>
+  </div>
+</header>
+<dialog id="mc-search" aria-labelledby="mc-search-title">
+  <div class="mc-search-top"><h2 id="mc-search-title">Find a page</h2><button type="button" aria-label="Close search"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+  <label><span class="material-symbols-outlined" aria-hidden="true">search</span><input type="search" placeholder="Search ministries, worship times, leaders…" aria-label="Search the site" autofocus=""></label>
+  <div id="mc-results" aria-live="polite"></div>
+</dialog>
+
+  <div class="hero mc-directory">
     <span class="hero-eyebrow">Makeni Central SDA Church</span>
     <h1>Ministries &amp; Departments</h1>
     <p>Every ministry is a door into service. Choose one to learn what it does, who leads it, and how you can get involved.</p>
-  </header>
+  </div>
 
-  <main>
+  <main id="main-content">
     <div class="grid-wrap">
-      <nav class="dept-grid" aria-label="Church departments">
+      <label class="mc-finder"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="mc-filter" type="search" aria-label="Find a ministry" placeholder="Find a ministry or activity"><output></output></label><p id="mc-none" hidden="">No matching ministry. Try a different word.</p><nav class="dept-grid" aria-label="Church departments">
 
         <a class="dept-btn" style="--accent:#755b00" href="sabbath-school.html">
           <span class="dept-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
@@ -432,7 +474,7 @@
     </a>
   </main>
 
-  <script src="footer.js"></script>
+  
   <script>
     // Click feedback: shake + accent-color flash, then follow the link.
     // Works for real navigation, middle-click/cmd-click (new tab), and keyboard (Enter).
@@ -459,5 +501,5 @@
     });
   </script>
 
-</body>
-</html>
+
+<script src="sda.js?v=makeni2" defer=""></script></body></html>

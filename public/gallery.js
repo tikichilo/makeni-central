@@ -30,6 +30,14 @@
   const lbPrev  = document.getElementById('gallery-lightbox-prev');
   const lbNext  = document.getElementById('gallery-lightbox-next');
 
+  const localSet = [
+    ['worship','Worship at Makeni Central','images/inside ch3.jpg'],
+    ['youth','The Adventurer Club','images/adven6.jpg'],
+    ['community','Dorcas ministry','dorcas/dorc6.jpg'],
+    ['events','Vacation Bible School','slideshow/IMG-20260812-WA0030.jpg'],
+    ['youth','Pathfinders on parade','images/path3.jpg'],
+    ['worship','Together on Sabbath','images/inside ch.jpg']
+  ].map(([category,title,imageUrl])=>({category,title,imageUrl,local:true}));
   let photos        = [];   // raw list from the server
   let currentFilter = 'all';
   let currentIndex  = 0;
@@ -37,7 +45,7 @@
   function escapeHtml(str) {
     const div = document.createElement('div');
     div.textContent = str;
-    return div.innerHTML;
+    return div.innerHTML.replaceAll('"', '&quot;');
   }
 
   // Cycles a "tall" / "wide" span onto some tiles for visual variety —
@@ -54,10 +62,11 @@
       const res = await fetch('/api/gallery');
       if (!res.ok) throw new Error('Request failed: ' + res.status);
       photos = await res.json();
+      if (!Array.isArray(photos) || !photos.length) photos = localSet;
       render();
     } catch (err) {
       console.warn('[gallery] could not load photos:', err);
-      grid.innerHTML = '<p class="gallery-status">Photos couldn\u2019t be loaded right now — please check back soon.</p>';
+      photos=localSet; render();
     }
   }
 
@@ -72,7 +81,7 @@
       return (
         '<div class="gallery-item' + sizeClass + '" data-category="' + item.category + '" data-index="' + i + '" ' +
              'tabindex="0" role="button" aria-label="View photo: ' + escapeHtml(item.title) + '">' +
-          '<img src="' + escapeHtml(window.cloudinaryImageUrl(item.imageUrl, 800)) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" width="800" height="600">' +
+          '<img src="' + escapeHtml(item.local?item.imageUrl:window.cloudinaryImageUrl(item.imageUrl, 800)) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" width="800" height="600">' +
           '<div class="gallery-caption">' +
             '<div class="cap-title">' + escapeHtml(item.title) + '</div>' +
             '<span class="cap-tag">' + (CATEGORY_LABELS[item.category] || item.category) + '</span>' +
@@ -97,6 +106,13 @@
   }
 
   function applyFilter() {
+    grid.querySelector('.gallery-status')?.remove();
+    if (currentFilter!=='all' && !photos.some(photo=>photo.category===currentFilter)) {
+      const notice=document.createElement('p');
+      notice.className='gallery-status';
+      notice.textContent='No photos in this category yet.';
+      grid.append(notice);
+    }
     grid.querySelectorAll('.gallery-item').forEach(function (el) {
       const match = currentFilter === 'all' || el.dataset.category === currentFilter;
       el.classList.toggle('gallery-hide', !match);
@@ -129,12 +145,14 @@
     const item = photos[index];
     currentIndex = index;
 
-    lbFrame.innerHTML = '<img src="' + escapeHtml(window.cloudinaryImageUrl(item.imageUrl, 1600)) + '" alt="' + escapeHtml(item.title) + '" loading="eager" decoding="async" width="1600" height="1200">';
+    lbFrame.innerHTML = '<img src="' + escapeHtml(item.local?item.imageUrl:window.cloudinaryImageUrl(item.imageUrl, 1600)) + '" alt="' + escapeHtml(item.title) + '" loading="eager" decoding="async" width="1600" height="1200">';
     lbTitle.textContent = item.title;
     lbTag.textContent   = CATEGORY_LABELS[item.category] || item.category;
   }
 
+  let opener;
   function openLightbox(index) {
+    opener=document.activeElement;
     showAt(index);
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -143,6 +161,7 @@
 
   function closeLightbox() {
     lightbox.classList.remove('active');
+    opener?.focus({preventScroll:true});
     document.body.style.overflow = '';
   }
 

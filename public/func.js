@@ -206,160 +206,106 @@ async function funcInit() {
    generated image map in a freshly randomized order.
 ═══════════════════════════════════════════════ */
 async function initHeroSlideshow() {
-  const track    = document.getElementById('hero-slideshow');
-  const dotsWrap = document.getElementById('hero-dots');
-  const section  = document.querySelector('[aria-label="Welcome hero"]');
+  const track = document.getElementById('hero-slideshow');
   if (!track) return;
-
-  const INTERVAL        = 6000;
-  const RESUME_DELAY    = 8000;
-
-  let images = [];
-  try {
-    const res  = await fetch('/api/hero-slideshow', { cache: 'no-store' });
-    const data = res.ok ? await res.json() : null;
-    images = Array.isArray(data && data.images) ? data.images : [];
-  } catch (e) {
-    console.warn('[hero] could not load slideshow images:', e);
+  const section = track.closest('section');
+  const buttons = section.querySelector('#hero-dots');
+  const defaults = ['images/inside ch4.jpg', 'slideshow/big2.jpg', 'slideshow/ch1.jpg'];
+  const slides = [null, ...defaults];
+  let index = 0, tick, request = 0, visible = true;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  const photos = [track.firstElementChild];
+  const play = section.querySelector('[data-play]');
+  const pad = value => String(value).padStart(2,'0');
+  function sync() {
+    document.querySelector('#mc-count').textContent = pad(index+1);
+    document.querySelector('#mc-total').textContent = pad(slides.length);
+    for (const [i,btn] of [...buttons.children].entries()) btn.setAttribute('aria-pressed', String(i===index));
+    play.firstElementChild.textContent = playing ? 'pause':'play_arrow';
+    play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    clearInterval(tick);
+    if (playing && !document.hidden && visible) tick = setInterval(()=>move(index+1),12500);
   }
-  images = images.filter(src => /^https:\/\/res\.cloudinary\.com\//i.test(src));
-  if (!images.length) {
-    console.error('[hero] No Cloudinary slideshow images are available.');
-    return;
-  }
-
-  // Build one .hero-slide per image, and a matching dot, however
-  // many came back.
-  track.innerHTML = images.map(function (_, i) {
-    return '<div class="hero-slide' + (i === 0 ? ' active' : '') + '"><img alt="" aria-hidden="true"></div>';
-  }).join('');
-
-  if (dotsWrap) {
-    dotsWrap.innerHTML = images.map(function (_, i) {
-      return '<button type="button" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-pressed="' + (i === 0) + '" aria-label="Show slide ' + (i + 1) + '"></button>';
-    }).join('');
-  }
-
-  const slides = track.querySelectorAll('.hero-slide');
-  const dots   = dotsWrap ? dotsWrap.querySelectorAll('.hero-dot') : [];
-  if (!slides.length) return;
-
-  function optimizedUrl(url, width) {
-    return typeof window.cloudinaryImageUrl === 'function'
-      ? window.cloudinaryImageUrl(url, width)
-      : url.replace('/image/upload/', '/image/upload/f_auto,q_auto,w_' + width + '/');
-  }
-
-  function prepareSlide(index, isFirst) {
-    const img = slides[index].querySelector('img');
-    if (!img || img.dataset.prepared) return;
-    img.dataset.prepared = 'true';
-    img.loading = 'eager';
-    img.decoding = 'async';
-    img.fetchPriority = isFirst ? 'high' : 'low';
-    img.sizes = '100vw';
-    img.srcset = optimizedUrl(images[index], 900) + ' 900w, ' +
-      optimizedUrl(images[index], 1600) + ' 1600w';
-    img.src = optimizedUrl(images[index], 1600);
-  }
-
-  prepareSlide(0, true);
-  if (slides.length > 1) prepareSlide(1, false);
-
-  let current     = 0;
-  let timer       = null;
-  let resumeTimer = null;
-
-  function goTo(index) {
-    const nextIndex = (index + slides.length) % slides.length;
-    if (nextIndex === current) return;
-
-    slides[current].classList.remove('active');
-    slides[current].classList.add('prev');
-    if (dots[current]) {
-      dots[current].classList.remove('active');
-      dots[current].setAttribute('aria-pressed', 'false');
+  function addButtons() {
+    for (let n=buttons.children.length;n<slides.length;n++) {
+      const button = document.createElement('button');
+      button.setAttribute('aria-label','Show photo '+(n+1));
+      button.onclick = () => move(n,true);
+      buttons.append(button);
     }
-
-    const leaving = slides[current];
-    setTimeout(() => leaving.classList.remove('prev'), 1300);
-
-    current = nextIndex;
-    prepareSlide(current, false);
-    const incoming = slides[current];
-    incoming.style.animation = 'none';
-    incoming.offsetHeight;
-    incoming.style.animation = '';
-    incoming.classList.add('active');
-
-    if (dots[current]) {
-      dots[current].classList.add('active');
-      dots[current].setAttribute('aria-pressed', 'true');
+    sync();
+  }
+  async function move(n,manual=false) {
+    const next = (n+slides.length)%slides.length;
+    const token = ++request;
+    if (manual) {playing=false;sync();}
+    if (index===next) return;
+    if (!photos[next]) {
+      const img = new Image();
+      img.className = 'mc-photo';
+      img.alt = '';
+      img.src = next<=3 ? slides[next] : window.cloudinaryImageUrl(slides[next],innerWidth<800?960:1600);
+      try { await img.decode(); }
+      catch {
+        const map = await window.cloudinaryImageMapReady;
+        const local = Object.keys(map).find(key=>map[key]===slides[next]);
+        img.src = local || defaults[next%3];
+        try { await img.decode(); } catch {return;}
+      }
+      if (token!==request) return;
+      track.append(img);
+      photos[next]=img;
+      img.getBoundingClientRect();
     }
-
-    if (slides.length > 1) prepareSlide((current + 1) % slides.length, false);
+    photos[index].classList.remove('current');
+    photos[next].classList.add('current');
+    index=next;
+    if (index===0) setTimeout(()=>{if(index===0) section.dispatchEvent(new Event("mc-cycle"));},1100);
+    sync();
   }
-
-  function next() { goTo(current + 1); }
-  function navigateManually(index) {
-    stopAuto();
-    clearTimeout(resumeTimer);
-    goTo(index);
-    resumeTimer = setTimeout(startAuto, RESUME_DELAY);
-  }
-
-  // No point auto-rotating a single slide (or hammering setInterval
-  // if the folder ever ends up with just one photo in it).
-  function startAuto() { stopAuto(); if (slides.length > 1) timer = setInterval(next, INTERVAL); }
-  function stopAuto()  { if (timer) { clearInterval(timer); timer = null; } }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      if (i === current) return;
-      navigateManually(i);
-    });
+  addButtons();
+  section.querySelector('[data-prev]').onclick=()=>move(index-1,true);
+  section.querySelector('[data-next]').onclick=()=>move(index+1,true);
+  play.onclick=()=>{playing=!playing;sync();};
+  document.addEventListener('visibilitychange',sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting; sync();
+  }).observe(section);
+  section.addEventListener('keydown',event=>{
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault(); move(index + (event.key==='ArrowRight'?1:-1),true);
   });
-
-  if (section) {
-    if (slides.length <= 1) {
-      if (dotsWrap) dotsWrap.hidden = true;
-    } else {
-      if (dotsWrap) dotsWrap.hidden = false;
-
-      let touchStart = null;
-      section.addEventListener('touchstart', event => {
-        if (event.target.closest('button, a')) {
-          touchStart = null;
-          return;
+  let start;
+  section.addEventListener('touchstart',event=>{
+    start=event.target.closest('a,button')?null:event.touches[0];
+  },{passive:true});
+  section.addEventListener('touchend',event=>{
+    if(!start) return;
+    const dx=event.changedTouches[0].clientX-start.clientX;
+    const dy=event.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) move(index+(dx<0?1:-1),true);
+    start=null;
+  },{passive:true});
+  try {
+    const response = await fetch('/api/hero-slideshow',{cache:'no-store'});
+    if (!response.ok) return;
+    const {images} = await response.json();
+    const fromCloud = images.filter(url=>/^https:\/\/res\.cloudinary\.com\//.test(url));
+    // Four positions stay consistent. Rotate through the full remote pool on each lap.
+    if (fromCloud.length) {
+      let i=0;
+      const usePool = () => {
+        for(let n=1;n<4;n++){
+          if(n===index) continue;
+          if(photos[n]) {photos[n].remove();photos[n]=null;}
+          slides[n]=fromCloud[i++%fromCloud.length];
         }
-        const touch = event.touches[0];
-        touchStart = { x: touch.clientX, y: touch.clientY };
-      }, { passive: true });
-
-      section.addEventListener('touchend', event => {
-        if (!touchStart) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - touchStart.x;
-        const dy = touch.clientY - touchStart.y;
-        touchStart = null;
-        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-        navigateManually(current + (dx < 0 ? 1 : -1));
-      }, { passive: true });
-
-      section.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        navigateManually(current + (event.key === 'ArrowRight' ? 1 : -1));
-      });
+      };
+      section.addEventListener('mc-cycle', usePool);
     }
-
-    section.addEventListener('mouseenter', stopAuto);
-    section.addEventListener('mouseleave', startAuto);
-  }
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  startAuto();
+  } catch { /* The bundled set is always available. */ }
 }
+
 
 /* ═══════════════════════════════════════════════
    FUND TRACKER — building.html
@@ -522,6 +468,7 @@ function initLeadersGrid() {
     return card;
   }
 
+  if (grid.dataset.directory === 'local') return;
   fetch('/api/leaders')
     .then(r => r.ok ? r.json() : null)
     .catch(() => null)

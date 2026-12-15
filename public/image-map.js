@@ -60,7 +60,8 @@
       const mapped = imageMap[key];
       if (mapped) {
         const width = Number(element.dataset.cloudinaryWidth) || 1600;
-        element.style.backgroundImage = `url("${cloudinaryImageUrl(mapped, width)}")`;
+        const fallback = element.dataset.localBackground;
+        element.style.backgroundImage = 'url("'+cloudinaryImageUrl(mapped,width)+'")' + (fallback ? ', url("'+fallback+'")' : '');
         element.removeAttribute('data-cloudinary-background');
       } else if (element.dataset.localBackground) {
         element.style.backgroundImage = `url("${element.dataset.localBackground}")`;
@@ -112,3 +113,12 @@
   }, true);
 
 })();
+
+// Keep belief cards readable when their off-site photography is unavailable.
+document.addEventListener('error', function (event) {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-faith')) return;
+  img.removeAttribute('data-faith');
+  img.alt = '';
+  img.src = 'assets/dawn-sm.webp';
+}, true);

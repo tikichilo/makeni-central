@@ -1,8 +1,9 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="fonts/newsreader.woff2">
+<link rel="stylesheet" href="assets/utility.css">
 <title>New Building Project | Makeni Central Seventh-day Adventist Church</title>
 <meta name="description" content="Follow the progress of Makeni Central Seventh-day Adventist Church's new sanctuary in Lusaka, Zambia — construction updates, an interactive 3D model, and the vision for our new building.">
 <link rel="canonical" href="https://mccadventist.org/building.html">
@@ -11,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mccadventist.org/building.html">
 <meta property="og:image" content="https://mccadventist.org/images/jjz.png" data-cloudinary-key="/images/jjz.png">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="js/Tailwind-config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="sda-shared.css"/>
+
+
+
+
+
+<link rel="stylesheet" href="sda-shared.css">
 <style>
   /* ── Hero: interactive 3D model only ── */
   .building-hero { min-height: 420px; background: #0a1932; }
@@ -140,180 +141,66 @@
   }
 </style>
 
-<script src="/image-map.js" defer></script>
+<script src="/image-map.js?v=makeni2" defer=""></script>
+
+<link rel="stylesheet" href="assets/makeni.css">
+<script src="assets/navigation.js?v=makeni2" defer=""></script>
 </head>
 
-<body data-page="building" class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
-
-<!-- ══════════════ TOP NAV ══════════════ -->
-<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b-2 border-secondary-container shadow-sm">
-  <div class="nav-inner relative flex items-center justify-between h-20 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
-
-    <button class="hamburger-btn mobile-hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-      <span></span><span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-brand flex items-center gap-4 md:static md:transform-none">
-      <div class="logo-badge">
-        <img alt="Makeni Central SDA Logo" data-cloudinary-key="/sda.png" data-local-fallback="sda.png"/>
-      </div>
-      <span class="logo-text font-headline-md text-headline-md font-bold text-primary">Makeni Central SDA</span>
-    </div>
-
-    <!-- Desktop: Nav links with dropdowns -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md" href="index.html">Home</a>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          About
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="About submenu">
-          <a href="leaders.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Leaders</a>
-          <a href="beliefs.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Our Beliefs</a>
-          <a href="departments.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Departments</a>
-          <a href="building.html" class="active" aria-current="page" role="menuitem"><span class="dot" aria-hidden="true"></span>New Building</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md" href="index.html#gallery">Gallery</a>
-      </div>
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md" href="news.html">News</a>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Youth
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Youth submenu">
-          <a href="youth.html#adventurers" role="menuitem"><span class="dot" aria-hidden="true"></span>Adventurers</a>
-          <a href="youth.html#pathfinders" role="menuitem"><span class="dot" aria-hidden="true"></span>Pathfinders</a>
-          <a href="ay.html#ay" role="menuitem"><span class="dot" aria-hidden="true"></span>AY (Adventist Youth)</a>
-          <a href="youth.html#discussion" role="menuitem"><span class="dot" aria-hidden="true"></span>Discussion</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Ministries
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Ministries submenu">
-          <a href="ministries.html#childrens-ministry" role="menuitem"><span class="dot" aria-hidden="true"></span>Children's Ministry</a>
-          <a href="dorcus.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Dorcas</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Quick Links
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Quick Links submenu">
-          <a href="https://adventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>General Conference</a>
-          <a href="https://sidadventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>SID (Southern Africa-Indian Ocean Division)</a>
-          <a href="https://szu.adventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>Southern Zambia Union Conference</a>
-          <a href="https://lusakaconference.adventisthost.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>Lusaka Conference</a>
-        </div>
-      </div>
-
+<body data-page="building" class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container mc-page"><a class="mc-skip" href="#main-content">Skip to content</a>
+<header id="main-header" class="mc-header">
+  <div class="mc-row mc-inner">
+    <a class="mc-brand" href="index.html" aria-label="Makeni Central Seventh-day Adventist Church home"><img alt="" width="51" height="46" src="assets/mark.png"><span>Makeni Central<small>Seventh-day Adventist Church</small></span></a>
+    <nav id="mc-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+<details class="mc-current"><summary>About<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="index.html#mission">Our mission</a>
+<a href="beliefs.html">Our beliefs</a>
+<a href="leaders.html">Church leaders</a>
+<a href="building.html" aria-current="page">New building</a>
+<a href="index.html#find-us">Visit &amp; contact</a>
+<a href="#resources">Adventist resources</a></div></details>
+<details><summary>Ministries<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="departments.html">All departments</a>
+<a href="kids.html">Children’s ministry</a>
+<a href="dorcus.html">Dorcas ministry</a>
+<a href="sabbath-school.html">Sabbath School</a>
+<a href="prayer-ministries.html">Prayer ministries</a>
+<a href="music-ministries.html">Music ministries</a></div></details>
+<details><summary>Youth<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="adventurers.html">Adventurer Club</a>
+<a href="pathfinders.html">Pathfinder Club</a>
+<a href="ay.html">Adventist Youth</a>
+<a href="youth-ministries.html">Youth ministries</a>
+<a href="youth.html#discussion">Discussion board</a></div></details>
+<a href="news.html">News</a>
+<a href="index.html#gallery">Gallery</a>
+      <button type="button" data-recent-sermon="" class="mc-watch-nav"><span class="material-symbols-outlined" aria-hidden="true">play_circle</span>Sermons</button>
     </nav>
-
-    <button class="desktop-give bg-primary text-on-primary px-6 py-2 rounded-xl font-label-md hover:bg-primary/90 transition-all active:scale-95" data-recent-sermon aria-label="Sermons">
-      Sermons
-    </button>
-    <button class="mobile-give bg-primary text-on-primary px-4 py-2 rounded-xl font-label-md text-[13px] hover:bg-primary/90 transition-all active:scale-95" data-recent-sermon aria-label="Sermons">
-      Sermons
-    </button>
-
+    <div class="mc-tools">
+      <button type="button" id="mc-search-btn" aria-label="Search this site" aria-haspopup="dialog"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+      <a class="mc-btn mc-btn-gold" href="index.html#visit" data-plan="">Plan a visit <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+      <button type="button" id="mc-menu" aria-expanded="false" aria-controls="mc-nav" aria-label="Open menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+    </div>
   </div>
 </header>
+<dialog id="mc-search" aria-labelledby="mc-search-title">
+  <div class="mc-search-top"><h2 id="mc-search-title">Find a page</h2><button type="button" aria-label="Close search"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+  <label><span class="material-symbols-outlined" aria-hidden="true">search</span><input type="search" placeholder="Search ministries, worship times, leaders…" aria-label="Search the site" autofocus=""></label>
+  <div id="mc-results" aria-live="polite"></div>
+</dialog>
+
+<!-- ══════════════ TOP NAV ══════════════ -->
+
 
 <!-- Mobile Drawer -->
-<div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
-  <div class="mobile-drawer-inner">
-    <nav aria-label="Mobile navigation">
-        <a href="index.html"><span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>Home</a>
 
-        <div class="accordion-item">
-          <button class="accordion-trigger" aria-expanded="false">
-            <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">info</span>About</span>
-            <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-          </button>
-          <div class="accordion-panel">
-            <a href="leaders.html">Leaders</a>
-            <a href="beliefs.html">Our Beliefs</a>
-            <a href="departments.html">Departments</a>
-            <a href="building.html" class="active" aria-current="page">New Building</a>
-          </div>
-        </div>
 
-        <a href="index.html#gallery"><span class="material-symbols-outlined nav-icon" aria-hidden="true">photo_library</span>Gallery</a>
-        <a href="news.html"><span class="material-symbols-outlined nav-icon" aria-hidden="true">newspaper</span>News</a>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger" aria-expanded="false">
-            <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">groups</span>Youth</span>
-            <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-          </button>
-          <div class="accordion-panel">
-            <a href="adventurers.html#adventurers">Adventurers</a>
-            <a href="pathfinders.html#pathfinders">Pathfinders</a>
-            <a href="youth.html#ay">AY (Adventist Youth)</a>
-            <a href="youth.html#discussion">Discussion</a>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger" aria-expanded="false">
-            <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">volunteer_activism</span>Ministries</span>
-            <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-          </button>
-          <div class="accordion-panel">
-            <a href="ministries.html#childrens-ministry">Children's Ministry</a>
-            <a href="ministries.html#dorcas">Dorcas</a>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button class="accordion-trigger" aria-expanded="false">
-            <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">link</span>Quick Links</span>
-            <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-          </button>
-          <div class="accordion-panel">
-            <a href="https://adventist.org" target="_blank" rel="noopener noreferrer">General Conference</a>
-            <a href="https://sidadventist.org" target="_blank" rel="noopener noreferrer">SID (Southern Africa-Indian Ocean Division)</a>
-            <a href="https://szu.adventist.org" target="_blank" rel="noopener noreferrer">Southern Zambia Union Conference</a>
-            <a href="https://lusakaconference.adventisthost.org" target="_blank" rel="noopener noreferrer">Lusaka Conference</a>
-          </div>
-        </div>
-
-    </nav>
-    <div class="mobile-give-row">
-      <button class="mobile-give-btn" data-recent-sermon aria-label="Sermons">
-        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">play_circle</span>
-        Sermons
-      </button>
-    </div>
-  </div>
-</div>
-
-<main class="pt-20">
+<main class="pt-20" id="main-content">
 
   <!-- ══════════════ HERO ══════════════ -->
   <!-- HERO: interactive 3D model (church3d.js + Three.js r128, loaded by the script at the bottom) -->
   <section id="building-hero" class="building-hero relative h-[80vh] overflow-hidden" aria-label="Interactive 3D model of the new church building">
 
     <!-- Poster: visible while the 3D model loads, or if WebGL is unavailable -->
-    <img class="hero-poster" alt="Artist's impression of the new Makeni Central SDA Church building" fetchpriority="high" data-cloudinary-key="/images/jjz.png" data-local-fallback="images/jjz.png"/>
+    <img class="hero-poster" alt="Artist's impression of the new Makeni Central SDA Church building" fetchpriority="high" data-cloudinary-key="/images/jjz.png" data-local-fallback="images/jjz.png">
 
     <!-- Interactive 3D model (mounted by the script at the bottom of the page) -->
     <div class="hero-3d" id="hero-3d"></div>
@@ -454,11 +341,7 @@
         Suggested: images/building-vision.jpg
       -->
       <div class="order-1 md:order-2">
-        <img
-          class="rounded-xl shadow-xl w-full h-[500px] object-cover"
-          alt="Architectural interior of the new Makeni Central SDA Church"
-          onerror="this.parentElement.innerHTML='<div style=\'height:500px;background:#eeeeee;border-radius:12px;border:2px dashed #c5c6cf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px\'><span class=\'material-symbols-outlined\' style=\'font-size:48px;color:#c5c6cf\'>image</span><span style=\'font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#75777f;letter-spacing:0.08em;text-transform:uppercase\'>Add images/building-vision.jpg</span></div>'" data-cloudinary-key="/images/jjz.png" data-local-fallback="images/jjz.png" loading="lazy" decoding="async" width="800" height="600"
-        />
+        <img class="rounded-xl shadow-xl w-full h-[500px] object-cover" alt="Architectural interior of the new Makeni Central SDA Church" onerror="this.parentElement.innerHTML='<div style=\'height:500px;background:#eeeeee;border-radius:12px;border:2px dashed #c5c6cf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px\'><span class=\'material-symbols-outlined\' style=\'font-size:48px;color:#c5c6cf\'>image</span><span style=\'font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#75777f;letter-spacing:0.08em;text-transform:uppercase\'>Add images/building-vision.jpg</span></div>'" data-cloudinary-key="/images/jjz.png" data-local-fallback="images/jjz.png" loading="lazy" decoding="async" width="800" height="600">
       </div>
     </div>
   </section>
@@ -491,10 +374,7 @@
       <!-- Main large tile -->
       <div class="md:col-span-2 md:row-span-2 relative overflow-hidden rounded-xl group h-64 md:h-auto">
         <div class="gallery-img-wrap w-full h-full">
-          <img
-            alt="Foundation laying — construction site overview"
-            onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>domain</span><span class=\'ph-label\'>gallery-main.jpg</span>'" data-cloudinary-key="/images/church bld.jpg" data-local-fallback="images/church bld.jpg" loading="lazy" decoding="async" width="800" height="600"
-          />
+          <img alt="Foundation laying — construction site overview" onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>domain</span><span class=\'ph-label\'>gallery-main.jpg</span>'" data-cloudinary-key="/images/church bld.jpg" data-local-fallback="images/church bld.jpg" loading="lazy" decoding="async" width="800" height="600">
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 z-10 pointer-events-none">
           <span class="font-label-md text-label-md text-white">Foundation Laying — Phase 1</span>
@@ -504,10 +384,7 @@
       <!-- Top right tile -->
       <div class="md:col-span-2 relative overflow-hidden rounded-xl group h-48 md:h-auto">
         <div class="gallery-img-wrap w-full h-full">
-          <img
-            alt="Wall construction in progress"
-            onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>wall</span><span class=\'ph-label\'>gallery-2.jpg</span>'" data-cloudinary-key="/images/b1.jpg" data-local-fallback="images/b1.jpg" loading="lazy" decoding="async" width="800" height="600"
-          />
+          <img alt="Wall construction in progress" onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>church</span><span class=\'ph-label\'>gallery-2.jpg</span>'" data-cloudinary-key="/images/b1.jpg" data-local-fallback="images/b1.jpg" loading="lazy" decoding="async" width="800" height="600">
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 z-10 pointer-events-none">
           <span class="font-label-md text-label-md text-white">Construction Progress</span>
@@ -517,10 +394,7 @@
       <!-- Bottom right small tile 1 -->
       <div class="relative overflow-hidden rounded-xl group h-48 md:h-auto">
         <div class="gallery-img-wrap w-full h-full">
-          <img
-            alt="Roof framework and trusses"
-            onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>roofing</span><span class=\'ph-label\'>gallery-3.jpg</span>'" data-cloudinary-key="/images/b3.jpg" data-local-fallback="images/b3.jpg" loading="lazy" decoding="async" width="800" height="600"
-          />
+          <img alt="Roof framework and trusses" onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>roofing</span><span class=\'ph-label\'>gallery-3.jpg</span>'" data-cloudinary-key="/images/b3.jpg" data-local-fallback="images/b3.jpg" loading="lazy" decoding="async" width="800" height="600">
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4 z-10 pointer-events-none">
           <span class="font-label-md text-label-md text-white">Site Update</span>
@@ -530,10 +404,7 @@
       <!-- Bottom right small tile 2 -->
       <div class="relative overflow-hidden rounded-xl group h-48 md:h-auto">
         <div class="gallery-img-wrap w-full h-full">
-          <img
-            alt="Aerial view of the construction site"
-            onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>landscape</span><span class=\'ph-label\'>gallery-4.jpg</span>'" data-cloudinary-key="/images/b4.jpg" data-local-fallback="images/b4.jpg" loading="lazy" decoding="async" width="800" height="600"
-          />
+          <img alt="Aerial view of the construction site" onerror="this.closest('.gallery-img-wrap').classList.add('placeholder'); this.style.display='none'; this.closest('.gallery-img-wrap').innerHTML='<span class=\'material-symbols-outlined ph-icon\'>landscape</span><span class=\'ph-label\'>gallery-4.jpg</span>'" data-cloudinary-key="/images/b4.jpg" data-local-fallback="images/b4.jpg" loading="lazy" decoding="async" width="800" height="600">
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4 z-10 pointer-events-none">
           <span class="font-label-md text-label-md text-white">Aerial View</span>
@@ -546,54 +417,10 @@
 </main>
 
 <!-- ══════════════ FOOTER ══════════════ -->
-<footer class="bg-primary text-on-primary w-full py-12 border-t-4 border-secondary">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
-    <div class="md:col-span-1">
-      <p class="font-body-md text-body-md text-on-primary/80">
-        Proclaiming the everlasting gospel to every nation, kindred, tongue, and people.
-      </p>
-    </div>
-    <div>
-      <h4 class="font-title-lg text-title-lg mb-6">Quick Links</h4>
-       <ul class="space-y-3" role="list">
-        <li><a class="font-label-md text-label-md text-secondary-fixed font-bold hover:text-secondary-container transition-colors" href="index.html" aria-current="page">Home</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="adventurers.html">Adventures</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="news.html">News</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="youth.html">Youth Board</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="building.html">New Building</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="font-title-lg text-title-lg mb-6">Connect</h4>
-      <ul class="space-y-3 mb-4">
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="#">Contact Us</a></li>
-      </ul>
 
-      <div class="flex gap-4 mb-4">
-        <a class="p-2 bg-on-primary/10 rounded-lg hover:bg-secondary transition-colors" href="https://web.facebook.com/profile.php?id=100091185906540" target="_blank" rel="noopener noreferrer" aria-label="Makeni Central SDA Church on Facebook">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
-        </a>
-      </div>
 
-      <a href="tel:+260977695623" class="flex items-center gap-3 p-3 bg-on-primary/10 rounded-lg hover:bg-secondary transition-colors">
-        <span class="material-symbols-outlined">call</span>
-        <div>
-          <div class="contact-call-name">Admin Elder</div>
-          <div class="contact-call-number">0977 695 623</div>
-        </div>
-      </a>
-    </div>
-  </div>
-  <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-on-primary/10 flex flex-col md:flex-row items-center justify-center md:justify-between gap-3 text-center">
-    <p class="font-body-md text-body-md text-on-primary/60">
-      © 2026 Makeni Central SDA Church. All rights reserved.
-    </p>
-    <a href="developer.html" class="font-label-md text-label-md text-on-primary/50 hover:text-secondary-container transition-colors">Developer</a>
-  </div>
-</footer>
-
-<script src="sda.js" defer></script>
-<script src="func.js" defer></script>
+<script src="sda.js?v=makeni2" defer=""></script>
+<script src="func.js?v=makeni2" defer=""></script>
 
 <!-- Building hero: loads Three.js + church3d.js and mounts the 3D model -->
 <script>
@@ -622,8 +449,8 @@
     if (!wrap) return;
     try {
       await window.cloudinaryImageMapReady;
-      if (!window.THREE) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
-      if (!window.Church3D) await loadScript('church3d.js');
+      if (!window.THREE) await loadScript('vendor/three.min.js');
+      if (!window.Church3D) await loadScript('Church3d.js');
       if (!window.Church3D || typeof window.Church3D.mount !== 'function') {
         throw new Error('The Church3D viewer did not initialise.');
       }
@@ -644,5 +471,5 @@
 })();
 </script>
 
-</body>
-</html>
+
+</body></html>

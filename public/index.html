@@ -1,9 +1,10 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Makeni Central Seventh-day Adventist Church| Lusaka, Zambia</title>
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="fonts/newsreader.woff2">
+<link rel="stylesheet" href="assets/utility.css">
+<title>Makeni Central Seventh-day Adventist Church | Lusaka, Zambia</title>
 <meta name="description" content="Makeni Central Seventh-day Adventist Church in Lusaka, Zambia. Join us for Sabbath School, Divine Service, and Friday Vespers. Plan your visit today.">
 <meta name="keywords" content="Makeni Central SDA, Seventh-day Adventist Church Lusaka, SDA Church Zambia, Sabbath School Lusaka">
 <link rel="canonical" href="https://mccadventist.org/">
@@ -11,7 +12,7 @@
 <meta property="og:description" content="A Sanctuary of Hope, A Community of Grace — join us this Sabbath in Lusaka, Zambia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mccadventist.org/">
-<meta property="og:image" content="https://mccadventist.org/slideshow/ch1.jpg" data-cloudinary-key="/slideshow/ch1.jpg">
+<meta property="og:image" content="https://mccadventist.org/assets/dawn.webp">
 <style>
   .skip-link {
     position: fixed;
@@ -28,145 +29,12 @@
   }
   .skip-link:focus { top: 16px; }
 </style>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="js/Tailwind-config.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="sda-shared.css"/>
-<style>
-  /* ═══════════════════════════════════════════
-     Everything that used to live here and is now
-     covered by sda-shared.css has been removed:
-     global resets, material-symbols/sacred-shadow/
-     gold-divider, --header-h, logo badge, header
-     scroll-shrink, mobile nav visibility, hamburger,
-     mobile drawer, desktop dropdown nav, mobile
-     accordion, anchor scroll-margin, hero-h1/hero-p
-     small-screen sizing, hero-cta 360px stacking,
-     footer-resources collapsible, footer dark call
-     card, and the text-headline-lg/md + section-gap
-     "mobile scale fix" rules.
 
-     Everything below is page-specific to index.html.
-  ═══════════════════════════════════════════ */
 
-  /* ── Hero Slideshow ── */
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 1.2s ease-in-out;
-    will-change: opacity, transform;
-  }
-  .hero-slide img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .hero-slide.active {
-    opacity: 1;
-    z-index: 2;
-    animation: kenBurns 14s ease-out forwards;
-  }
-  /* .prev keeps the outgoing slide visible (and above the base layer,
-     below .active) for the duration of the crossfade instead of
-     snapping straight to opacity:0 with everything else. If your JS
-     never actually reads this class, it's safe to remove from the JS. */
-  .hero-slide.prev {
-    opacity: 1;
-    z-index: 1;
-  }
 
-  .hero-dots[hidden] { display: none; }
 
-  @keyframes kenBurns {
-    0%   { transform: scale(1);    }
-    100% { transform: scale(1.08); }
-  }
-
-  /* Keep the copy clear of the slideshow dots and scroll cue. */
-  .hero-content {
-    padding-bottom: 32px;
-  }
-
-  /* Slideshow dot indicators */
-  .hero-dots {
-    position: absolute;
-    bottom: 56px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 10;
-  }
-  .hero-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.4);
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
-    padding: 0;
-  }
-  .hero-dot.active {
-    background: #fed977;
-    transform: scale(1.25);
-  }
-
-  /* ── Hero logo lockup ── */
-  .hero-logo {
-    width: 150px;
-    height: 148px;
-    object-fit: contain;
-    filter: drop-shadow(0 6px 18px rgba(4,21,52,0.35));
-    animation: fadeUp 0.8s 0s ease both;
-  }
-  .hero-eyebrow {
-    animation: fadeUp 0.8s 0.35s ease both;
-  }
-
-  /* NOTE: this page's hero has its own stagger, distinct from
-     the generic 3-step one in sda-shared.css (which is meant for
-     building.html). Both reference the same @keyframes fadeUp
-     (already defined once in sda-shared.css), but these
-     selector-specific timings must stay here to override it. */
-  .hero-h1   { animation: fadeUp 0.8s 0.2s ease both; }
-  .hero-div  { animation: fadeUp 0.8s 0.55s ease both; }
-  .hero-p    { animation: fadeUp 0.8s 0.8s ease both; }
-
-  /* ── Scroll-down chevron ── */
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0) translateX(-50%); }
-    50%       { transform: translateY(8px) translateX(-50%); }
-  }
-  .scroll-indicator {
-    position: absolute;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 2s ease-in-out infinite;
-    opacity: 0.75;
-    z-index: 10;
-    cursor: pointer;
-  }
-
-  /* ── Short-viewport safeguard ──
-       Taller content stack (logo + h1 + eyebrow) can crowd the dots
-       on short/landscape screens where 85vh comes out small. */
-  @media (max-height: 560px) {
-    .hero-logo   { width: 96px; height: 96px; }
-    .hero-dots   { bottom: 40px; }
-    .scroll-indicator { bottom: 14px; }
-  }
-
-/* ═══════════════════════════════════════════
-   ANNOUNCEMENTS — CARD CAROUSEL
-═══════════════════════════════════════════ */
-.announce-wrap {
+<link rel="stylesheet" href="sda-shared.css">
+<style>.announce-wrap {
   background: #fed977;
   border-bottom: 1px solid rgba(117,91,0,0.25);
   padding: 20px 0;
@@ -1250,7 +1118,7 @@
   text-align: center;
 }
 .gallery-lightbox-caption .cap-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Newsreader', serif;
   font-size: 20px;
   font-weight: 700;
   color: #fff;
@@ -1297,218 +1165,96 @@
 }
 </style>
 
-<script src="/image-map.js" defer></script>
+<script src="/image-map.js?v=makeni2" defer=""></script>
+
+<link rel="stylesheet" href="assets/makeni.css">
+<script src="assets/navigation.js?v=makeni2" defer=""></script>
 </head>
 
-<body data-page="index" class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
-
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<!-- ══════════════ TOP NAV ══════════════ -->
-<header id="main-header" class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b-2 border-secondary-container shadow-sm">
-  <div class="nav-inner relative flex items-center justify-between px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
-
-    <!-- Mobile: Hamburger (left) -->
-    <button class="hamburger-btn mobile-hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-      <span></span><span></span><span></span><span></span>
-    </button>
-
-    <!-- Brand -->
-    <a href="index.html" class="nav-brand flex items-center gap-4 md:static md:transform-none no-underline" aria-label="Makeni Central SDA — Home">
-      <div class="logo-badge">
-        <img alt="Makeni Central SDA Logo" data-cloudinary-key="/sda.png" data-local-fallback="sda.png"/>
-      </div>
-      <span class="logo-text font-headline-md text-headline-md font-bold text-primary">Makeni Central SDA</span>
-    </a>
-
-    <!-- Desktop: Nav links with dropdowns -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md active" href="index.html" aria-current="page">Home</a>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          About
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="About submenu">
-          <a href="leaders.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Leaders</a>
-          <a href="beliefs.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Our Beliefs</a>
-          <a href="departments.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Departments</a>
-          <a href="building.html" role="menuitem"><span class="dot" aria-hidden="true"></span>New Building</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md" href="#gallery">Gallery</a>
-      </div>
-
-      <div class="nav-item">
-        <a class="font-label-md text-label-md" href="news.html">News</a>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Youth
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Youth submenu">
-          <a href="adventurers.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Adventurers</a>
-          <a href="pathfinders.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Pathfinders</a>
-          <a href="ay.html" role="menuitem"><span class="dot" aria-hidden="true"></span>AY (Adventist Youth)</a>
-          <a href="youth.html#discussion" role="menuitem"><span class="dot" aria-hidden="true"></span>Discussion</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Ministries
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Ministries submenu">
-          <a href="kids.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Children's Ministry</a>
-          <a href="dorcus.html" role="menuitem"><span class="dot" aria-hidden="true"></span>Dorcas</a>
-        </div>
-      </div>
-
-      <div class="nav-item">
-        <button class="nav-trigger font-label-md text-label-md" aria-haspopup="true" aria-expanded="false">
-          Quick Links
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown" role="menu" aria-label="Quick Links submenu">
-          <a href="https://adventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>General Conference</a>
-          <a href="https://sidadventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>SID (Southern Africa-Indian Ocean Division)</a>
-          <a href="https://szu.adventist.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>Southern Zambia Union Conference</a>
-          <a href="https://lusakaconference.adventisthost.org" target="_blank" rel="noopener noreferrer" role="menuitem"><span class="dot" aria-hidden="true"></span>Lusaka Conference</a>
-        </div>
-      </div>
-
+<body data-page="index" class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container mc-home"><a class="mc-skip" href="#main-content">Skip to content</a>
+<header id="main-header" class="mc-header">
+  <div class="mc-row mc-inner">
+    <a class="mc-brand" href="index.html" aria-label="Makeni Central Seventh-day Adventist Church home"><img alt="" width="51" height="46" src="assets/mark.png"><span>Makeni Central<small>Seventh-day Adventist Church</small></span></a>
+    <nav id="mc-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+<details><summary>About<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="index.html#mission">Our mission</a>
+<a href="beliefs.html">Our beliefs</a>
+<a href="leaders.html">Church leaders</a>
+<a href="building.html">New building</a>
+<a href="index.html#find-us">Visit &amp; contact</a>
+<a href="#resources">Adventist resources</a></div></details>
+<details><summary>Ministries<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="departments.html">All departments</a>
+<a href="kids.html">Children’s ministry</a>
+<a href="dorcus.html">Dorcas ministry</a>
+<a href="sabbath-school.html">Sabbath School</a>
+<a href="prayer-ministries.html">Prayer ministries</a>
+<a href="music-ministries.html">Music ministries</a></div></details>
+<details><summary>Youth<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><div><a href="adventurers.html">Adventurer Club</a>
+<a href="pathfinders.html">Pathfinder Club</a>
+<a href="ay.html">Adventist Youth</a>
+<a href="youth-ministries.html">Youth ministries</a>
+<a href="youth.html#discussion">Discussion board</a></div></details>
+<a href="news.html">News</a>
+<a href="index.html#gallery">Gallery</a>
+      <button type="button" data-recent-sermon="" class="mc-watch-nav"><span class="material-symbols-outlined" aria-hidden="true">play_circle</span>Sermons</button>
     </nav>
-
-    <!-- Desktop: Sermons button -->
-    <button class="desktop-give bg-primary text-on-primary px-6 py-2 rounded-xl font-label-md hover:bg-secondary transition-all active:scale-95" data-recent-sermon aria-label="Sermons">
-      Sermons
-    </button>
-
-    <!-- Mobile: Sermons button (right) -->
-    <button class="mobile-give bg-primary text-on-primary px-4 py-2 rounded-xl font-label-md text-[13px] hover:bg-secondary transition-all active:scale-95" data-recent-sermon aria-label="Sermons">
-      Sermons
-    </button>
-
+    <div class="mc-tools">
+      <button type="button" id="mc-search-btn" aria-label="Search this site" aria-haspopup="dialog"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+      <a class="mc-btn mc-btn-gold" href="index.html#visit" data-plan="">Plan a visit <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+      <button type="button" id="mc-menu" aria-expanded="false" aria-controls="mc-nav" aria-label="Open menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+    </div>
   </div>
 </header>
+<dialog id="mc-search" aria-labelledby="mc-search-title">
+  <div class="mc-search-top"><h2 id="mc-search-title">Find a page</h2><button type="button" aria-label="Close search"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+  <label><span class="material-symbols-outlined" aria-hidden="true">search</span><input type="search" placeholder="Search ministries, worship times, leaders…" aria-label="Search the site" autofocus=""></label>
+  <div id="mc-results" aria-live="polite"></div>
+</dialog>
+
+
+
+<!-- ══════════════ TOP NAV ══════════════ -->
+
 
 <!-- Mobile Drawer -->
-<div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-hidden="true">
-  <div class="mobile-drawer-inner">
-    <nav aria-label="Mobile navigation">
-      <a class="active" href="index.html" aria-current="page"><span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>Home</a>
 
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">info</span>About</span>
-          <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-panel">
-          <a href="leaders.html">Leaders</a>
-          <a href="beliefs.html">Our Beliefs</a>
-          <a href="departments.html">Departments</a>
-          <a href="building.html">New Building</a>
-        </div>
-      </div>
 
-      <a href="#gallery"><span class="material-symbols-outlined nav-icon" aria-hidden="true">photo_library</span>Gallery</a>
-
-      <a href="news.html"><span class="material-symbols-outlined nav-icon" aria-hidden="true">newspaper</span>News</a>
-
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">groups</span>Youth</span>
-          <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-panel">
-          <a href="adventurers.html">Adventurers</a>
-          <a href="pathfinders.html">Pathfinders</a>
-          <a href="ay.html">AY (Adventist Youth)</a>
-          <a href="youth.html#discussion">Discussion</a>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">volunteer_activism</span>Ministries</span>
-          <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-panel">
-          <a href="kids.html">Children's Ministry</a>
-          <a href="dorcus.html">Dorcas</a>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="trigger-left"><span class="material-symbols-outlined nav-icon" aria-hidden="true">link</span>Quick Links</span>
-          <span class="material-symbols-outlined accordion-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="accordion-panel">
-          <a href="https://adventist.org" target="_blank" rel="noopener noreferrer">General Conference</a>
-          <a href="https://sidadventist.org" target="_blank" rel="noopener noreferrer">SID (Southern Africa-Indian Ocean Division)</a>
-          <a href="https://szu.adventist.org" target="_blank" rel="noopener noreferrer">Southern Zambia Union Conference</a>
-          <a href="https://lusakaconference.adventisthost.org" target="_blank" rel="noopener noreferrer">Lusaka Conference</a>
-        </div>
-      </div>
-
-    </nav>
-    <div class="mobile-give-row">
-      <button class="mobile-give-btn" data-recent-sermon aria-label="Sermons">
-        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">play_circle</span>
-        Sermons
-      </button>
-    </div>
-  </div>
-</div>
-
-<main id="main-content" class="pt-20">
+<main id="main-content" class="">
 
 <!-- ══════════════ HERO ══════════════ -->
-  <section class="relative h-[85vh] w-full overflow-hidden flex items-center justify-center" aria-label="Welcome hero">
-    <!-- Hero Slideshow backgrounds -->
-    <div id="hero-slideshow" aria-hidden="true"></div>
-
-    <!-- Overlay -->
-    <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(4,21,52,0.55) 0%, rgba(4,21,52,0.35) 60%, rgba(4,21,52,0.65) 100%);"></div>
-
-    <!-- Content -->
-    <div class="hero-content relative z-10 text-center px-margin-mobile">
-      <img
-        alt="Seventh-day Adventist Church symbol"
-        class="hero-logo mx-auto mb-6" data-cloudinary-key="/indexlogo.png" data-local-fallback="indexlogo.png" loading="lazy" decoding="async" width="800" height="600"
-      />
-      <h1 class="hero-h1 font-display-lg text-display-lg text-on-primary mb-3 max-w-4xl mx-auto">
-        Makeni Central
-      </h1>
-      <span class="hero-eyebrow block font-label-md text-label-md text-secondary-container uppercase tracking-[0.2em] mb-8">
-        Seventh-day Adventist Church
-      </span>
-      <div class="hero-div gold-divider mx-auto mb-8"></div>
-      <p class="hero-p text-on-primary/90 font-body-lg text-body-lg max-w-2xl mx-auto italic">
-        "A Sanctuary of Hope, A Community of Grace."
-      </p>
+  <section class="mc-hero" aria-label="Welcome hero" aria-roledescription="carousel">
+  <div id="hero-slideshow" aria-hidden="true">
+    <img class="mc-photo current" src="assets/dawn.webp" srcset="assets/dawn-sm.webp 1200w, assets/dawn.webp 1942w" sizes="100vw" alt="" fetchpriority="high" width="1942" height="809">
+  </div>
+  <div class="mc-inner mc-lead">
+    <p class="mc-label">Welcome to Makeni Central</p>
+    <h1>A sanctuary of hope.<br><em>A community of grace.</em></h1>
+    <p class="mc-intro">Join us every Sabbath for worship, Bible study and fellowship at Makeni Central Seventh-day Adventist Church.</p>
+    <div class="mc-actions">
+      <button class="mc-btn mc-btn-gold" type="button" data-recent-sermon=""><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.52-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20Z"></path></svg> Watch sermon</button>
+      <a class="mc-btn mc-outline" href="#find-us"><span class="material-symbols-outlined" aria-hidden="true">location_on</span> Get directions</a>
     </div>
-
-    <div id="hero-dots" class="hero-dots" role="group" aria-label="Choose a hero slide" hidden></div>
-
-    <!-- Scroll indicator -->
-    <a href="#announcements" class="scroll-indicator text-on-primary/70 hover:text-on-primary transition-colors" aria-label="Scroll to announcements">
-      <span class="material-symbols-outlined" style="font-size:32px;">keyboard_arrow_down</span>
-    </a>
-  </section>
+  </div>
+  <div class="mc-inner mc-base">
+    <div class="mc-show" aria-label="Welcome photos" role="group">
+      <button data-prev="" type="button" aria-label="Previous photo"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+      <button data-next="" type="button" aria-label="Next photo"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+      <span id="mc-count">01</span><div id="hero-dots" aria-label="Select photo" role="group"></div><span id="mc-total">04</span>
+      <button data-play="" type="button" aria-label="Pause slideshow"><span class="material-symbols-outlined" aria-hidden="true">pause</span></button>
+    </div>
+    <a class="mc-location" href="#find-us"><span class="material-symbols-outlined" aria-hidden="true">location_on</span> Makeni Road, Lusaka, Zambia</a>
+  </div>
+</section>
+<section id="service-times" class="mc-schedule" aria-labelledby="service-times-heading"><div class="mc-inner">
+  <div class="mc-next"><p class="mc-label" id="mc-date">Saturday</p><h2 id="service-times-heading">This Sabbath</h2></div>
+  <button type="button" class="mc-time" data-plan="" data-pick="Sabbath School" aria-label="Plan a visit for Sabbath School at 9:00 AM"><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span><span>Sabbath School<time datetime="09:00">9:00 AM</time></span></button>
+<button type="button" class="mc-time" data-plan="" data-pick="Divine Service" aria-label="Plan a visit for Divine Service at 11:00 AM"><span class="material-symbols-outlined" aria-hidden="true">church</span><span>Divine Service<time datetime="11:00">11:00 AM</time></span></button>
+<button type="button" class="mc-time" data-plan="" data-pick="Bible Study" aria-label="Plan a visit for Bible Study at 3:00 PM"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><span>Bible Study<time datetime="15:00">3:00 PM</time></span></button>
+  <a href="index.html#visit" class="mc-calendar" data-plan="" aria-label="Plan a visit and add it to your calendar"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span><span>Plan a visit</span><span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+</div></section>
 
 <!-- ══════════════ ANNOUNCEMENTS (CARD CAROUSEL) ══════════════ -->
-<div id="announcements" class="announce-wrap" role="region" aria-label="Church announcements" aria-roledescription="carousel">
+<div id="announcements" class="announce-wrap" role="region" aria-label="Church announcements" aria-roledescription="carousel"><div class="mc-bulletin"><a href="news.html" class="mc-label">Church news <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
   <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
     <div class="announce-shell">
 
@@ -1541,112 +1287,25 @@
 </div>
 
   <!-- ══════════════ LESSON + THEME (BENTO) ══════════════ -->
-<section class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap" aria-labelledby="lesson-heading">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-
-    <!-- Lesson of the Week -->
-    <article class="lg:col-span-12 relative overflow-hidden bg-surface-container-lowest p-10 md:p-12 rounded-xl sacred-shadow border-t-4 border-secondary">
-
-      <!-- decorative watermark icon -->
-      <span class="material-symbols-outlined absolute -right-6 -top-6 text-[180px] leading-none text-secondary/5 pointer-events-none select-none" aria-hidden="true">
-        menu_book
-      </span>
-
-      <div class="relative flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-secondary" aria-hidden="true">menu_book</span>
-          <span class="font-label-md text-label-md text-secondary uppercase tracking-widest">Sabbath School Lesson</span>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-3">
-          <div class="lesson-week-nav" role="group" aria-label="Choose lesson week">
-            <button id="lesson-prev-week" type="button" class="lesson-week-btn">Previous Week</button>
-            <button id="lesson-current-week" type="button" class="lesson-week-btn active">Current Week</button>
-          </div>
-
-          <!-- Day switcher -->
-          <div class="lesson-day-tabs" id="lesson-day-tabs" role="tablist" aria-label="Choose a day"></div>
-        </div>
-      </div>
-
-      <div class="relative grid md:grid-cols-12 gap-10 md:gap-14 items-center">
-        <!-- Left: title + body -->
-        <div class="md:col-span-7">
-          <h2 id="lesson-heading" data-lesson="title" class="font-headline-md text-headline-md text-primary mb-4">
-            The Promise of Restoration
-          </h2>
-          <p data-lesson="body" class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            This week, we explore the transformative power of God's restorative love. Through the study of the life of David, we see how even in our deepest valleys, the Good Shepherd is working to bring us back to wholeness. Join us as we dive into the depths of grace and the certainty of His guidance.
-          </p>
-        </div>
-
-        <!-- Right: verse pull-quote + CTA -->
-        <div class="md:col-span-5 md:border-l md:border-outline-variant/60 md:pl-10 flex flex-col justify-between h-full">
-          <p data-lesson="verse" class="font-title-lg text-title-lg text-on-surface-variant italic leading-snug mb-8">
-            "He restores my soul; He leads me in the paths of righteousness for His name's sake."
-            <span class="block mt-2 not-italic text-secondary font-semibold text-sm tracking-wide">— PSALM 23:3</span>
-          </p>
-          <button id="lesson-btn" type="button" class="lesson-btn self-start">
-            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">menu_book</span>
-            Read More
-          </button>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
+<section class="mc-inner mc-study" aria-labelledby="lesson-heading" id="lesson"><div class="mc-study-head"><div><span class="mc-label">Study with us</span><h2>Sabbath School lesson</h2></div>
+    <div class="lesson-week-nav" hidden=""><button id="lesson-prev-week" type="button" class="lesson-week-btn">Previous Week</button><button id="lesson-current-week" type="button" class="lesson-week-btn active">Current Week</button></div></div>
+    <div id="lesson-day-tabs" class="lesson-day-tabs" role="group" aria-label="Choose a day"></div>
+    <article><div><h3 id="lesson-heading" data-lesson="title">The Promise of Restoration</h3><div data-lesson="body">This week, we explore the transformative power of God's restorative love. Through the study of the life of David, we see how even in our deepest valleys, the Good Shepherd is working to bring us back to wholeness. Join us as we dive into the depths of grace and the certainty of His guidance.</div>
+    <button id="lesson-btn" class="mc-btn mc-navy" type="button" hidden="">Read more</button><a class="mc-link" id="lesson-source" href="https://ssnet.org/lessons/current.html" rel="noopener noreferrer" target="_blank">Open the current lesson <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a></div>
+    <blockquote><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span><p data-lesson="verse">“He restores my soul; He leads me in the paths of righteousness for His name’s sake.”<small>Psalm 23:3</small></p></blockquote></article></section>
 
   <!-- ══════════════ MISSION & VALUES ══════════════ -->
-  <section id="mission" class="bg-surface-container-low py-section-gap" aria-labelledby="mission-heading">
-    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
-
-        <!-- Left: content -->
-        <div class="space-y-8">
-          <h2 id="mission-heading" class="font-display-lg text-display-lg text-primary">Our Mission &amp; Values</h2>
-          <div class="gold-divider"></div>
-          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-            The mission of the Seventh-day Adventist Church is to make disciples of Jesus Christ who live as His loving witnesses and proclaim to all people the everlasting gospel of the three angels' messages of Revelation 14:6-12, leading them to accept Jesus as personal Saviour and prepare for His soon return.
-          </p>
-          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            Guided by the Bible and the Holy Spirit, we pursue this mission at Makeni Central through Christ-like living, communicating, discipling, and service — believing that every person is a valued child of God, deserving of dignity, love, and an invitation into a growing relationship with Him.
-          </p>
-        </div>
-
-        <!-- Right: value tiles -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-          <div class="bg-surface-container-lowest p-6 sm:p-8 rounded-xl sacred-shadow text-center group hover:bg-primary transition-all duration-300" style="transition-delay:0ms;">
-            <span class="material-symbols-outlined text-4xl text-secondary mb-4 group-hover:text-secondary-fixed block transition-colors" aria-hidden="true">menu_book</span>
-            <h4 class="font-title-lg text-title-lg text-primary group-hover:text-on-primary transition-colors">Scripture</h4>
-            <p class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-primary/80 mt-1 transition-colors">The Bible as our only rule of faith</p>
-          </div>
-          <div class="bg-surface-container-lowest p-6 sm:p-8 rounded-xl sacred-shadow text-center group hover:bg-primary transition-all duration-300" style="transition-delay:80ms;">
-            <span class="material-symbols-outlined text-4xl text-secondary mb-4 group-hover:text-secondary-fixed block transition-colors" aria-hidden="true">campaign</span>
-            <h4 class="font-title-lg text-title-lg text-primary group-hover:text-on-primary transition-colors">Discipleship</h4>
-            <p class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-primary/80 mt-1 transition-colors">Proclaiming the everlasting gospel</p>
-          </div>
-          <div class="bg-surface-container-lowest p-6 sm:p-8 rounded-xl sacred-shadow text-center group hover:bg-primary transition-all duration-300" style="transition-delay:160ms;">
-            <span class="material-symbols-outlined text-4xl text-secondary mb-4 group-hover:text-secondary-fixed block transition-colors" aria-hidden="true">volunteer_activism</span>
-            <h4 class="font-title-lg text-title-lg text-primary group-hover:text-on-primary transition-colors">Service</h4>
-            <p class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-primary/80 mt-1 transition-colors">Ministering as Christ ministered</p>
-          </div>
-          <div class="bg-surface-container-lowest p-6 sm:p-8 rounded-xl sacred-shadow text-center group hover:bg-primary transition-all duration-300" style="transition-delay:240ms;">
-            <span class="material-symbols-outlined text-4xl text-secondary mb-4 group-hover:text-secondary-fixed block transition-colors" aria-hidden="true">hourglass_top</span>
-            <h4 class="font-title-lg text-title-lg text-primary group-hover:text-on-primary transition-colors">His Soon Return</h4>
-            <p class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-primary/80 mt-1 transition-colors">Preparing hearts for Christ's coming</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  <section id="mission" class="mc-mission" aria-labelledby="mission-heading"><div class="mc-inner"><figure><img loading="lazy" src="images/inside ch4.jpg" alt="The congregation at Makeni Central during worship" width="1080" height="664"></figure>
+     <div><p class="mc-label">Who we are</p><h2 id="mission-heading">Our mission &amp; values</h2>
+     <p>The mission of the Seventh-day Adventist Church is to make disciples of Jesus Christ who live as His loving witnesses and proclaim to all people the everlasting gospel of the three angels' messages of Revelation 14:6-12, leading them to accept Jesus as personal Saviour and prepare for His soon return.</p><p>Guided by the Bible and the Holy Spirit, we pursue this mission at Makeni Central through Christ-like living, communicating, discipling, and service — believing that every person is a valued child of God, deserving of dignity, love, and an invitation into a growing relationship with Him.</p>
+     <div class="mc-values"><span><span class="material-symbols-outlined" aria-hidden="true">menu_book</span>Scripture</span><span><span class="material-symbols-outlined" aria-hidden="true">groups</span>Discipleship</span><span><span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>Service</span><span><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span>His Soon Return</span></div>
+     <a href="beliefs.html" class="mc-link">Our beliefs <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div></div></section>
 
 <!-- ══════════════ GALLERY ══════════════ -->
 <section id="gallery" class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap" aria-labelledby="gallery-heading">
 
   <div class="text-center mb-10">
-    <h2 id="gallery-heading" class="font-headline-lg text-headline-lg text-primary mb-4">Moments of Grace</h2>
+    <span class="mc-label">Church life</span><h2 id="gallery-heading" class="font-headline-lg text-headline-lg text-primary mb-4">Moments of Grace</h2>
     <div class="gold-divider mx-auto mb-5"></div>
     <p class="font-body-md text-body-md text-on-surface-variant max-w-[560px] mx-auto">
       A look at worship, fellowship, and service across our church family. Tap any photo for a closer look.
@@ -1689,47 +1348,12 @@
 </div>
 
 <!-- ══════════════ SERVICE TIMES ══════════════ -->
-<section id="service-times" class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-section-gap" aria-labelledby="service-times-heading">
-  <div class="bg-primary rounded-xl sacred-shadow overflow-hidden relative">
-    <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 20% 80%, #fff 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
 
-    <div class="relative z-10 p-8 sm:p-10 lg:p-12">
-      <div class="text-center mb-8">
-        <h2 id="service-times-heading" class="font-headline-md text-headline-md text-on-primary mb-3">Worship &amp; Bible Study Times</h2>
-        <p class="font-body-md text-body-md text-on-primary/70">Join us for worship and study together.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
-          <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">menu_book</span>
-          <div>
-            <h3 class="font-label-md text-label-md text-on-primary/80">Sabbath School</h3>
-            <time class="font-title-lg text-title-lg text-on-primary" datetime="09:00">09:00 AM</time>
-          </div>
-        </div>
-        <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
-          <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">campaign</span>
-          <div>
-            <h3 class="font-label-md text-label-md text-on-primary/80">Divine Service</h3>
-            <time class="font-title-lg text-title-lg text-on-primary" datetime="11:00">11:00 AM</time>
-          </div>
-        </div>
-        <div class="flex items-center gap-4 rounded-xl bg-on-primary/5 p-5">
-          <span class="material-symbols-outlined text-secondary-fixed" style="font-size:28px;" aria-hidden="true">menu_book</span>
-          <div>
-            <h3 class="font-label-md text-label-md text-on-primary/80">Bible Study</h3>
-            <time class="font-title-lg text-title-lg text-on-primary" datetime="15:00">03:00 PM</time>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 
 
   <!-- ══════════════ FIND US ══════════════ -->
-<section id="find-us" class="py-section-gap" aria-labelledby="find-us-heading">
+<section id="find-us" class="py-section-gap mc-visit" aria-labelledby="find-us-heading">
   <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
 
     <div class="text-center mb-12">
@@ -1742,26 +1366,10 @@
       <!-- Map card -->
       <div class="rounded-xl overflow-hidden sacred-shadow flex flex-col" style="min-height:460px;">
         <div class="relative flex-1" style="min-height:360px;">
-          <iframe
-            id="church-map"
-            title="Map showing Makeni Central SDA Church location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3845.4445234150485!2d28.22506487408258!3d-15.460503514820086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1940f3da5ac4a071%3A0xbf03e4f478ceb8d3!2sMakeni%20Central%20Seventh-Day%20Adventist%20Church!5e0!3m2!1sen!2szm!4v1779315899425!5m2!1sen!2szm"
-            width="100%"
-            height="100%"
-            class="absolute inset-0 w-full h-full"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
+          <iframe id="church-map" title="Map showing Makeni Central SDA Church location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3845.4445234150485!2d28.22506487408258!3d-15.460503514820086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1940f3da5ac4a071%3A0xbf03e4f478ceb8d3!2sMakeni%20Central%20Seventh-Day%20Adventist%20Church!5e0!3m2!1sen!2szm!4v1779315899425!5m2!1sen!2szm" width="100%" height="100%" class="absolute inset-0 w-full h-full" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
-        <a
-          id="map-directions-btn"
-          href="https://www.google.com/maps/dir/?api=1&destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-4 hover:bg-secondary transition-colors"
-          style="text-decoration:none;">
+        <a id="map-directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-4 hover:bg-secondary transition-colors" style="text-decoration:none;">
           <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">directions</span>
           Get Directions
         </a>
@@ -1808,12 +1416,7 @@
             <span class="material-symbols-outlined text-secondary-fixed" style="font-size:20px;" aria-hidden="true">call</span>
           </div>
           <div class="w-full">
-            <button
-              type="button"
-              id="contact-toggle-btn"
-              class="contact-toggle-btn"
-              aria-expanded="false"
-              aria-controls="contact-call-list">
+            <button type="button" id="contact-toggle-btn" class="contact-toggle-btn" aria-expanded="false" aria-controls="contact-call-list">
               <span class="font-label-md text-label-md text-secondary uppercase tracking-widest">Contact Us</span>
               <span class="material-symbols-outlined contact-toggle-caret" aria-hidden="true">expand_more</span>
             </button>
@@ -1842,9 +1445,7 @@
         </div>
 
         <!-- Plan Your Visit — now opens the modal -->
-        <button
-          id="plan-visit-btn"
-          class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-secondary transition-all active:scale-95 mt-2 w-full">
+        <button id="plan-visit-btn" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-secondary transition-all active:scale-95 mt-2 w-full">
           <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">calendar_month</span>
           Plan Your Visit
         </button>
@@ -1857,52 +1458,7 @@
   
 </main>
 <!-- ══════════════ FOOTER ══════════════ -->
-<footer class="bg-primary text-on-primary w-full py-12 border-t-4 border-secondary" role="contentinfo">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
 
-    <div class="md:col-span-1">
-      <p class="font-body-md text-body-md text-on-primary/80">
-        Proclaiming the everlasting gospel to every nation, kindred, tongue, and people.
-      </p>
-    </div>
-
-    <nav aria-label="Footer quick links">
-      <h4 class="font-title-lg text-title-lg mb-6">Quick Links</h4>
-      <ul class="space-y-3" role="list">
-        <li><a class="font-label-md text-label-md text-secondary-fixed font-bold hover:text-secondary-container transition-colors" href="index.html" aria-current="page">Home</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="adventurers.html">Adventures</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="news.html">News</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="youth.html">Youth Board</a></li>
-        <li><a class="font-label-md text-label-md text-on-primary/80 hover:text-secondary-container transition-colors" href="building.html">New Building</a></li>
-      </ul>
-    </nav>
-
-    <div>
-      <h4 class="font-title-lg text-title-lg mb-6">Follow Us</h4>
-      <div class="flex gap-4 mb-4">
-        <a class="p-2 bg-on-primary/10 rounded-lg hover:bg-secondary transition-colors" href="https://web.facebook.com/profile.php?id=100091185906540" target="_blank" rel="noopener noreferrer" aria-label="Makeni Central SDA Church on Facebook">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
-        </a>
-      </div>
-
-      <a href="tel:+260977695623" class="flex items-center gap-3 p-3 bg-on-primary/10 rounded-lg hover:bg-secondary transition-colors">
-        <span class="material-symbols-outlined">call</span>
-        <div>
-          <div class="contact-call-name">Admin Elder</div>
-          <div class="contact-call-number">0977 695 623</div>
-        </div>
-      </a>
-    </div>
-
-  </div>
-
-  <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-on-primary/10 flex flex-col md:flex-row items-center justify-center md:justify-between gap-3 text-center">
-    <p class="font-body-md text-body-md text-on-primary/60">
-      © <span id="footer-year">2025</span> Makeni Central SDA Church. All rights reserved.
-    </p>
-    <a href="developer.html" class="font-label-md text-label-md text-on-primary/50 hover:text-secondary-container transition-colors">Developer</a>
-  </div>
-</footer>
 <!-- ══════════════ PLAN YOUR VISIT MODAL ══════════════ -->
 <div id="visit-modal" role="dialog" aria-modal="true" aria-labelledby="visit-modal-title">
 
@@ -1917,7 +1473,7 @@
         </div>
         <span style="font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Makeni Central SDA</span>
       </div>
-      <h2 id="visit-modal-title" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;margin:0 0 4px;">Plan Your Visit</h2>
+      <h2 id="visit-modal-title" style="font-family:'Newsreader',serif;font-size:24px;font-weight:700;color:#fff;margin:0 0 4px;">Plan Your Visit</h2>
       <p style="font-family:Inter,sans-serif;font-size:13px;color:rgba(255,255,255,0.55);margin:0;">We'd love to see you this Sabbath.</p>
     </div>
 
@@ -1967,13 +1523,7 @@
       <!-- ── STEP 1: Choose date + service ── -->
       <div class="visit-step active" id="visit-step-1">
         <div class="visit-section-label">Choose a date</div>
-        <input
-          type="date"
-          id="visit-date"
-          class="visit-date-input"
-          aria-label="Select your visit date"
-          style="margin-bottom:24px;"
-        />
+        <input type="date" id="visit-date" class="visit-date-input" aria-label="Select your visit date" style="margin-bottom:24px;">
 
         <div class="visit-section-label">Which service will you attend?</div>
 
@@ -2032,7 +1582,7 @@
           <div class="service-option-check"></div>
         </button>
 
-        <button class="visit-btn-primary" id="step1-next" disabled>
+        <button class="visit-btn-primary" id="step1-next" disabled="">
           Next
           <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
         </button>
@@ -2041,25 +1591,10 @@
       <!-- ── STEP 2: Personal details ── -->
       <div class="visit-step" id="visit-step-2">
         <div class="visit-section-label">Your name <span style="color:#75777f;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;">(optional)</span></div>
-        <input
-          type="text"
-          id="visit-name"
-          class="visit-name-input"
-          placeholder="e.g. Grace Mwale"
-          aria-label="Your name (optional)"
-          maxlength="80"
-        />
+        <input type="text" id="visit-name" class="visit-name-input" placeholder="e.g. Grace Mwale" aria-label="Your name (optional)" maxlength="80">
 
         <div class="visit-section-label" style="margin-top:20px;">Phone number <span style="color:#75777f;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;">(optional — so we can follow up)</span></div>
-        <input
-          type="tel"
-          id="visit-phone"
-          class="visit-name-input"
-          placeholder="e.g. 0977 123 456"
-          aria-label="Your phone number (optional)"
-          maxlength="20"
-          inputmode="tel"
-        />
+        <input type="tel" id="visit-phone" class="visit-name-input" placeholder="e.g. 0977 123 456" aria-label="Your phone number (optional)" maxlength="20" inputmode="tel">
 
         <div style="display:flex;gap:10px;margin-top:20px;">
           <button class="visit-btn-back" id="step2-back">← Back</button>
@@ -2131,7 +1666,7 @@
 
         <div class="visit-note" style="margin-top:8px;margin-bottom:20px;">
           <span class="material-symbols-outlined">info</span>
-          <span>The church is on Makeni Road, Lusaka. <a href="https://www.google.com/maps/dir/?api=1&destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener" style="color:#755b00;font-weight:600;">Get directions →</a></span>
+          <span>The church is on Makeni Road, Lusaka. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Makeni+Central+Seventh-Day+Adventist+Church+Lusaka+Zambia" target="_blank" rel="noopener" style="color:#755b00;font-weight:600;">Get directions →</a></span>
         </div>
 
         <div style="display:flex;gap:10px;">
@@ -2147,730 +1682,11 @@
   </div><!-- /visit-modal-box -->
 </div><!-- /visit-modal -->
 <!-- ══════════════ SCRIPTS ══════════════ -->
-<script src="sda.js" defer></script>
-<script src="func.js" defer></script>
-<script src="gallery.js" defer></script>
-<script src="js/Tailwind-config.js"></script>
+<script src="sda.js?v=makeni2" defer=""></script>
+<script src="func.js?v=makeni2" defer=""></script>
+<script src="gallery.js?v=makeni2" defer=""></script>
 
-<script>
-/* ══════════════════════════════════════════════════════
-   INDEX PAGE — inline init
-   Runs immediately (no defer); safe because we only
-   attach to DOM after DOMContentLoaded.
 
-   NOTE: Desktop dropdown nav, mobile accordion submenus,
-   and header scroll-shrink are ALL owned by sda.js
-   (initDropdownNav / initMobileAccordion / initNavbar).
-   Do NOT re-wire any of that here — sda.js is loaded with
-   `defer`, so it always runs after this inline script; two
-   click handlers on the same .nav-item / .accordion-trigger
-   toggle the open state twice per click, which cancels itself
-   out and makes the dropdowns/accordions appear broken
-   (open then instantly close). This file only owns things
-   sda.js does NOT already handle: the API data loaders,
-   footer year, and the visit planner modal.
+<script src="assets/home.js?v=makeni2" defer=""></script>
 
-   FIX (previous version): the DOMContentLoaded handler used
-   to call loadTheme(), a function that no longer exists after
-   the Theme of the Month section was removed. Calling an
-   undefined function threw a ReferenceError, which silently
-   killed the rest of that callback — so loadAnnouncements()
-   and initVisitPlanner() never ran, and the Plan Your Visit
-   modal appeared "broken" even though its own code was fine.
-   loadTheme() was removed, and each init call is wrapped so a
-   single failure can't take down the others.
-
-   FIX (this version):
-   1. buildCurrentEvent() was inserting "\\n" (a literal
-      backslash + "n") instead of a real newline into the
-      calendar description. escIcsText() only converts actual
-      newline characters into the ICS "\n" escape sequence, so
-      the stray literal backslash was getting double-escaped
-      instead — visitors who downloaded the .ics file saw a
-      raw "\n" (or "\\n") printed in their event description
-      rather than a line break. Now uses real newlines.
-   2. Added a document.readyState check so the init sequence
-      still runs if this script ever loads after
-      DOMContentLoaded has already fired (e.g. injected
-      dynamically or moved later in the page) — previously it
-      would just never fire in that case.
-   3. Hero slideshow controls, dots, and swipe handling are
-      wired by func.js alongside the slideshow state.
-══════════════════════════════════════════════════════ */
-(function () {
-
-  /* ── Footer year ── */
-  var fy = document.getElementById('footer-year');
-  if (fy) fy.textContent = new Date().getFullYear();
-
-  /* ──────────────────────────────────────────────
-     API DATA LOADERS
-  ────────────────────────────────────────────── */
-
-  // Helper: safe fetch → JSON or null
-  async function apiFetch(url) {
-    try {
-      const r = await fetch(url);
-      if (!r.ok) return null;
-      return await r.json();
-    } catch (e) {
-      console.warn('[index] fetch failed:', url, e);
-      return null;
-    }
-  }
-
-  // Sanitise text for HTML insertion
-  function esc(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ── Sabbath School Lesson: day switcher, live from ssnet.org ── */
-  let lessonWeekData = null;
-  let selectedDayKey = null;
-  let lessonExpanded = false;
-  let showingPreviousLessonWeek = false;
-
-  function getZambiaDate() {
-    return new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Africa/Lusaka',
-      year: 'numeric', month: '2-digit', day: '2-digit',
-    }).format(new Date());
-  }
-
-  function shiftDate(dateString, days) {
-    const date = new Date(dateString + 'T00:00:00Z');
-    date.setUTCDate(date.getUTCDate() + days);
-    return date.toISOString().slice(0, 10);
-  }
-
-  async function loadLesson(dateString) {
-    const data = await apiFetch(dateString
-      ? '/api/daily-lesson?date=' + encodeURIComponent(dateString)
-      : '/api/daily-lesson');
-    if (!data || !data.days || !data.days.length) return; // keep static fallback in HTML
-
-    lessonWeekData  = data;
-    selectedDayKey  = data.todayKey;
-
-    const prevBtn = document.getElementById('lesson-prev-week');
-    const currentBtn = document.getElementById('lesson-current-week');
-    if (prevBtn) {
-      prevBtn.disabled = showingPreviousLessonWeek;
-      prevBtn.classList.toggle('active', showingPreviousLessonWeek);
-    }
-    if (currentBtn) {
-      currentBtn.disabled = !showingPreviousLessonWeek;
-      currentBtn.classList.toggle('active', !showingPreviousLessonWeek);
-    }
-
-    const tabsEl = document.getElementById('lesson-day-tabs');
-    if (tabsEl) {
-      tabsEl.innerHTML = data.days.map(function (d) {
-        return `
-          <button
-            type="button"
-            class="lesson-day-tab${d.key === selectedDayKey ? ' active' : ''}${d.key === data.todayKey ? ' is-today' : ''}"
-            data-day="${d.key}"
-            aria-pressed="${d.key === selectedDayKey}">
-            ${esc(d.label)}
-          </button>
-        `;
-      }).join('');
-
-      tabsEl.querySelectorAll('.lesson-day-tab').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          selectedDayKey = btn.dataset.day;
-          lessonExpanded = false;
-          renderLessonDay();
-          tabsEl.querySelectorAll('.lesson-day-tab').forEach(function (b) {
-            b.classList.toggle('active', b.dataset.day === selectedDayKey);
-            b.setAttribute('aria-pressed', b.dataset.day === selectedDayKey);
-          });
-        });
-      });
-    }
-
-    renderLessonDay();
-  }
-
-  function initLessonWeekNavigation() {
-    const prevBtn = document.getElementById('lesson-prev-week');
-    const currentBtn = document.getElementById('lesson-current-week');
-    if (!prevBtn || !currentBtn) return;
-
-    prevBtn.addEventListener('click', function () {
-      if (showingPreviousLessonWeek) return;
-      showingPreviousLessonWeek = true;
-      loadLesson(shiftDate(getZambiaDate(), -7));
-    });
-
-    currentBtn.addEventListener('click', function () {
-      if (!showingPreviousLessonWeek) return;
-      showingPreviousLessonWeek = false;
-      loadLesson();
-    });
-  }
-
-  function renderLessonDay() {
-    if (!lessonWeekData) return;
-    const day = lessonWeekData.days.find(function (d) { return d.key === selectedDayKey; })
-             || lessonWeekData.days[0];
-
-    const titleEl = document.querySelector('[data-lesson="title"]');
-    const verseEl = document.querySelector('[data-lesson="verse"]');
-    const bodyEl  = document.querySelector('[data-lesson="body"]');
-    const btnEl   = document.getElementById('lesson-btn');
-
-    if (titleEl) titleEl.textContent = day.label + ' — ' + day.title;
-    if (verseEl) {
-      verseEl.textContent = lessonWeekData.memoryText
-        ? 'Memory Text: "' + lessonWeekData.memoryText + '"'
-        : lessonWeekData.weekTitle;
-    }
-    if (bodyEl) {
-      if (lessonExpanded && Array.isArray(day.content) && day.content.length) {
-        bodyEl.innerHTML = day.content.map(function (paragraph) {
-          return '<span class="block mb-4">' + esc(paragraph) + '</span>';
-        }).join('');
-      } else {
-        bodyEl.textContent = day.excerpt || 'The full lesson for this day is not available right now.';
-      }
-    }
-    if (btnEl) {
-      btnEl.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">' +
-        (lessonExpanded ? 'expand_less' : 'menu_book') + '</span>' +
-        (lessonExpanded ? 'Show Less' : 'Read More');
-      btnEl.onclick = function () {
-        lessonExpanded = !lessonExpanded;
-        renderLessonDay();
-      };
-    }
-  }
-
-  /* ── Announcements: card carousel ── */
-  let announceCards = [];
-  let announceIndex = 0;
-  let announceTimer = null;
-  const ANNOUNCE_INTERVAL = 7000; // slow — legible for all ages
-
-  async function loadAnnouncements() {
-    const data = await apiFetch('/api/announcements');
-    if (!data || !data.length) {
-      // Keep static fallback cards already in the HTML — just wire them up
-      initAnnounceCarousel();
-      return;
-    }
-
-    const track = document.getElementById('announce-track');
-    if (!track) return;
-
-    const icons = ['campaign', 'church', 'event', 'volunteer_activism', 'menu_book'];
-
-    track.innerHTML = data.map(function (a, i) {
-      return `
-        <div class="announce-card${i === 0 ? ' active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${data.length}">
-          <span class="material-symbols-outlined announce-icon" aria-hidden="true">${icons[i % icons.length]}</span>
-          <p class="announce-text">${esc(a.text)}</p>
-        </div>
-      `;
-    }).join('');
-
-    initAnnounceCarousel();
-  }
-
-  function initAnnounceCarousel() {
-    const track    = document.getElementById('announce-track');
-    const dotsWrap = document.getElementById('announce-dots');
-    const prevBtn  = document.getElementById('announce-prev');
-    const nextBtn  = document.getElementById('announce-next');
-    const viewport = document.querySelector('.announce-viewport');
-    if (!track) return;
-
-    announceCards = Array.from(track.querySelectorAll('.announce-card'));
-    announceIndex = announceCards.findIndex(function (c) { return c.classList.contains('active'); });
-    if (announceIndex < 0) announceIndex = 0;
-
-    // Single card — hide controls, nothing to rotate
-    if (announceCards.length <= 1) {
-      if (prevBtn) prevBtn.style.display = 'none';
-      if (nextBtn) nextBtn.style.display = 'none';
-      if (dotsWrap) dotsWrap.style.display = 'none';
-      return;
-    }
-
-    // Build dots
-    if (dotsWrap) {
-      dotsWrap.innerHTML = announceCards.map(function (_, i) {
-        return `<button class="announce-dot${i === announceIndex ? ' active' : ''}" role="tab" aria-label="Go to announcement ${i + 1}" aria-selected="${i === announceIndex}"></button>`;
-      }).join('');
-      dotsWrap.querySelectorAll('.announce-dot').forEach(function (dot, i) {
-        dot.addEventListener('click', function () { goToAnnounce(i); restartAnnounceTimer(); });
-      });
-    }
-
-    function render() {
-      announceCards.forEach(function (c, i) { c.classList.toggle('active', i === announceIndex); });
-      if (dotsWrap) {
-        dotsWrap.querySelectorAll('.announce-dot').forEach(function (d, i) {
-          d.classList.toggle('active', i === announceIndex);
-          d.setAttribute('aria-selected', i === announceIndex);
-        });
-      }
-    }
-
-    function goToAnnounce(i) {
-      announceIndex = (i + announceCards.length) % announceCards.length;
-      render();
-    }
-
-    function nextAnnounce() { goToAnnounce(announceIndex + 1); }
-    function prevAnnounce() { goToAnnounce(announceIndex - 1); }
-
-    function restartAnnounceTimer() {
-      clearInterval(announceTimer);
-      announceTimer = setInterval(nextAnnounce, ANNOUNCE_INTERVAL);
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', function () { prevAnnounce(); restartAnnounceTimer(); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { nextAnnounce(); restartAnnounceTimer(); });
-
-    // Pause on hover/focus so someone reading slowly isn't rushed
-    if (viewport) {
-      viewport.addEventListener('mouseenter', function () { clearInterval(announceTimer); });
-      viewport.addEventListener('mouseleave', restartAnnounceTimer);
-      viewport.addEventListener('focusin', function () { clearInterval(announceTimer); });
-      viewport.addEventListener('focusout', restartAnnounceTimer);
-    }
-
-    // Pause when tab isn't visible (saves battery, avoids desync)
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) clearInterval(announceTimer);
-      else restartAnnounceTimer();
-    });
-
-    render();
-    restartAnnounceTimer();
-  }
-
-  /* Run all inits once the DOM is ready.
-     Each call is wrapped in its own try/catch so that if any single
-     loader throws (missing element, bad API response, future typo,
-     etc.) it logs a warning instead of silently aborting every loader
-     that comes after it — this is exactly what let a stray loadTheme()
-     call take down the Visit Planner before. */
-  function runInits() {
-    try { initLessonWeekNavigation(); } catch (e) { console.warn('[index] lesson week navigation failed:', e); }
-    try { loadLesson(); }        catch (e) { console.warn('[index] loadLesson failed:', e); }
-    try { loadAnnouncements(); } catch (e) { console.warn('[index] loadAnnouncements failed:', e); }
-    try { initVisitPlanner(); }  catch (e) { console.warn('[index] initVisitPlanner failed:', e); }
-  }
-
-  // If DOMContentLoaded already fired (e.g. this script was injected or
-  // moved to load after the DOM finished parsing), the event below would
-  // never fire and none of the inits would ever run — so check readyState
-  // and run immediately in that case instead of only listening for the event.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', runInits);
-  } else {
-    runInits();
-  }
-
-
-  /* ──────────────────────────────────────────────
-     VISIT PLANNER MODAL
-  ────────────────────────────────────────────── */
-
-  // Next Saturday from today (Sabbath = Saturday = day 6)
-  function nextSabbath() {
-    const d   = new Date();
-    const day = d.getDay();
-    const diff = day === 6 ? 7 : (6 - day + 7) % 7 || 7;
-    d.setDate(d.getDate() + diff);
-    return d.toISOString().split('T')[0]; // YYYY-MM-DD
-  }
-
-  // Format YYYY-MM-DD → "Saturday, 7 June 2025"
-  function formatDate(iso) {
-    if (!iso) return '—';
-    const [y, m, d] = iso.split('-').map(Number);
-    const date = new Date(y, m - 1, d);
-    return date.toLocaleDateString('en-ZM', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
-  }
-
-  /* ── Calendar event builders ──
-     Church address used as location on every event.
-
-     Timezone handling: rather than guessing a timezone from GPS/location
-     (which needs a permission prompt and a coordinates→zone lookup), we
-     read the device's OWN configured IANA timezone via Intl — this is
-     instant, needs no permission, and matches what the device's clock
-     and calendar app already believe "now" means. We treat the date/time
-     the visitor picked as wall-clock time in THAT zone, convert it to a
-     precise UTC instant for DTSTART/DTEND (avoids ambiguity across every
-     calendar app), and pass the zone name to Google Calendar's `ctz`
-     param so it also displays the event in the visitor's local time
-     instead of silently assuming UTC or Lusaka time.
-  ── */
-  const CHURCH_ADDRESS = 'Makeni Road, Lusaka, Zambia';
-  const CHURCH_NAME     = 'Makeni Central SDA Church';
-
-  // The visitor's device timezone, e.g. "Africa/Lusaka", "Europe/London".
-  // Falls back to Lusaka if the browser can't report one (very old browsers).
-  function getDeviceTimeZone() {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Lusaka';
-    } catch (e) {
-      return 'Africa/Lusaka';
-    }
-  }
-
-  // Pad single digits: 9 -> "09"
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  // Build start/end Date objects from the visit date (YYYY-MM-DD) +
-  // service's data-start/data-end ("HH:MM" 24h). New Date(y,m,d,h,m) always
-  // constructs using the BROWSER'S OWN local timezone — which is exactly
-  // the device timezone we want, since the visitor is picking times as
-  // they see them on their own clock.
-  function buildEventTimes(dateIso, startHHMM, endHHMM) {
-    const [y, m, d]   = dateIso.split('-').map(Number);
-    const [sh, sm]    = startHHMM.split(':').map(Number);
-    const [eh, em]    = endHHMM.split(':').map(Number);
-    const start = new Date(y, m - 1, d, sh, sm, 0);
-    const end   = new Date(y, m - 1, d, eh, em, 0);
-    return { start, end };
-  }
-
-  // Format a Date as a UTC-stamped string for .ics / Google links: YYYYMMDDTHHMMSSZ
-  function toUtcStamp(date) {
-    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  }
-
-  function escIcsText(str) {
-    return String(str).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
-  }
-
-  // Build and trigger download of an .ics file.
-  // Two alarms: one ~24h before (lands Friday, same time of day as the
-  // service — a "get ready for Sabbath" nudge) and one 1h before (a
-  // "leaving soon" nudge). Both use absolute UTC trigger times rather than
-  // relative offsets, so they land correctly even across a DST boundary —
-  // a relative "-P1D" trigger can drift an hour in zones that observe DST,
-  // an absolute trigger never can.
-  function downloadIcsFile({ title, description, location, start, end }) {
-    const uid = 'visit-' + Date.now() + '@makenicentralsda.org';
-    const fridayAlarm = new Date(start.getTime() - 24 * 60 * 60 * 1000);
-    const hourAlarm    = new Date(start.getTime() - 60 * 60 * 1000);
-
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Makeni Central SDA//Visit Planner//EN',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      'BEGIN:VEVENT',
-      'UID:' + uid,
-      'DTSTAMP:' + toUtcStamp(new Date()),
-      'DTSTART:' + toUtcStamp(start),
-      'DTEND:' + toUtcStamp(end),
-      'SUMMARY:' + escIcsText(title),
-      'DESCRIPTION:' + escIcsText(description),
-      'LOCATION:' + escIcsText(location),
-      'BEGIN:VALARM',
-      'TRIGGER;VALUE=DATE-TIME:' + toUtcStamp(fridayAlarm),
-      'ACTION:DISPLAY',
-      'DESCRIPTION:Sabbath is coming — get ready for ' + escIcsText(title),
-      'END:VALARM',
-      'BEGIN:VALARM',
-      'TRIGGER;VALUE=DATE-TIME:' + toUtcStamp(hourAlarm),
-      'ACTION:DISPLAY',
-      'DESCRIPTION:Leaving soon — ' + escIcsText(title),
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href     = url;
-    a.download = 'makeni-central-visit.ics';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-  }
-
-  // Build a Google Calendar "render" link (one-tap on Android / desktop).
-  // `ctz` tells Google which timezone to DISPLAY the event in on the
-  // visitor's calendar — without it Google would show the UTC time
-  // converted into whatever zone the visitor's Google account defaults to,
-  // which may not match their device. Google's own reminder picker only
-  // supports ONE default offset via this link, so we default it to the
-  // Friday-before nudge (the one specifically asked for); the .ics download
-  // carries both reminders since it supports multiple alarms.
-  function buildGoogleCalendarUrl({ title, description, location, start, end }) {
-    const params = new URLSearchParams({
-      action:  'TEMPLATE',
-      text:    title,
-      dates:   toUtcStamp(start) + '/' + toUtcStamp(end),
-      details: description,
-      location: location,
-      ctz: getDeviceTimeZone()
-    });
-    return 'https://calendar.google.com/calendar/render?' + params.toString();
-  }
-
-  function initVisitPlanner() {
-    const modal      = document.getElementById('visit-modal');
-    const closeBtn   = document.getElementById('visit-modal-close');
-    const dateInput  = document.getElementById('visit-date');
-    const step1Next  = document.getElementById('step1-next');
-    const step2Back  = document.getElementById('step2-back');
-    const step2Next  = document.getElementById('step2-next');
-    const step3Back  = document.getElementById('step3-back');
-    const step3Done  = document.getElementById('step3-done');
-    const calGoogleBtn = document.getElementById('cal-google-btn');
-    const calIcsBtn     = document.getElementById('cal-ics-btn');
-
-    if (!modal) return;
-
-    // State
-    let currentStep    = 1;
-    let selectedService = null;
-    let selectedTime    = null;
-    let selectedStart   = null; // "HH:MM"
-    let selectedEnd     = null; // "HH:MM"
-
-    /* ── Open / close ── */
-    function openModal() {
-      // Reset to step 1 each time
-      goToStep(1);
-      // Pre-fill date to next Saturday
-      dateInput.value = nextSabbath();
-      // Also reset selections
-      selectedService = null;
-      selectedTime    = null;
-      selectedStart   = null;
-      selectedEnd     = null;
-      document.querySelectorAll('.service-option').forEach(b => {
-        b.classList.remove('selected');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      document.getElementById('visit-name').value  = '';
-      document.getElementById('visit-phone').value = '';
-      step1Next.disabled = true;
-
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    }
-
-    function closeModal() {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    /* ── Step navigation ── */
-    function goToStep(n) {
-      currentStep = n;
-
-      // Steps 1–3
-      ['1','2','3'].forEach(function(id) {
-        const el = document.getElementById('visit-step-' + id);
-        if (el) el.classList.toggle('active', id === String(n));
-      });
-
-      // Step indicator dots
-      for (let i = 1; i <= 3; i++) {
-        const dot  = document.getElementById('dot-' + i);
-        const line = document.getElementById('line-' + i);
-        if (dot) {
-          dot.classList.toggle('done',   i < n);
-          dot.classList.toggle('active', i === n);
-          if (i < n) dot.innerHTML = '✓';
-          else        dot.textContent = String(i);
-        }
-        if (line && i < 3) line.classList.toggle('done', i < n - 1);
-      }
-    }
-
-    /* ── Step 1: date + service selection ── */
-    // Set min date to today; restrict to Saturdays via visual cue only
-    // (HTML date input can't limit to specific days without JS validation)
-    dateInput.min = new Date().toISOString().split('T')[0];
-
-    function checkStep1Valid() {
-      const dateOk    = !!dateInput.value;
-      const serviceOk = !!selectedService;
-      step1Next.disabled = !(dateOk && serviceOk);
-    }
-
-    dateInput.addEventListener('change', function() {
-      // Warn if not a Saturday
-      const d = new Date(this.value + 'T00:00:00');
-      if (this.value && d.getDay() !== 6) {
-        this.style.borderColor = '#e6a800';
-        // Show gentle warning via toast if available, else inline
-        if (window.SDAToast) {
-          window.SDAToast('Note: Sabbath services are held on Saturdays.', 'info', 3500);
-        }
-      } else {
-        this.style.borderColor = '';
-      }
-      checkStep1Valid();
-    });
-
-    document.querySelectorAll('.service-option').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.service-option').forEach(function(b) {
-          b.classList.remove('selected');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('selected');
-        btn.setAttribute('aria-pressed', 'true');
-        selectedService = btn.dataset.service;
-        selectedTime    = btn.dataset.time;
-        selectedStart   = btn.dataset.start;
-        selectedEnd     = btn.dataset.end;
-        checkStep1Valid();
-      });
-    });
-
-    step1Next.addEventListener('click', function() { goToStep(2); });
-
-    /* ── Step 2: name + phone ── */
-    step2Back.addEventListener('click', function() { goToStep(1); });
-
-    step2Next.addEventListener('click', function() {
-      // Populate review card
-      const name  = document.getElementById('visit-name').value.trim();
-      const phone = document.getElementById('visit-phone').value.trim();
-
-      document.getElementById('confirm-date').textContent    = formatDate(dateInput.value);
-      document.getElementById('confirm-service').textContent = selectedService + ' · ' + selectedTime;
-
-      const nameRow  = document.getElementById('confirm-name-row');
-      const phoneRow = document.getElementById('confirm-phone-row');
-
-      if (name) {
-        document.getElementById('confirm-name').textContent = name;
-        nameRow.style.display = '';
-      } else {
-        nameRow.style.display = 'none';
-      }
-
-      if (phone) {
-        document.getElementById('confirm-phone').textContent = phone;
-        phoneRow.style.display = '';
-      } else {
-        phoneRow.style.display = 'none';
-      }
-
-      // Wire up the calendar buttons now that we know the event details
-      wireCalendarButtons();
-
-      goToStep(3);
-    });
-
-    /* ── Step 3: calendar actions ── */
-    function buildCurrentEvent() {
-      const { start, end } = buildEventTimes(dateInput.value, selectedStart, selectedEnd);
-      const name  = document.getElementById('visit-name').value.trim();
-      const phone = document.getElementById('visit-phone').value.trim();
-
-      // FIX: these used to be "\\n" (a literal backslash + "n", not a real
-      // newline). escIcsText() only converts actual newline characters into
-      // the ICS "\n" escape — with the old literal-backslash string it just
-      // double-escaped the stray backslash instead, so downloaded .ics files
-      // showed a raw "\n" printed in the description. Real newlines here let
-      // escIcsText() produce a correct ICS line break.
-      let description = `Visiting Makeni Central SDA Church for ${selectedService}.`;
-      if (name)  description += `\nName: ${name}`;
-      if (phone) description += `\nPhone: ${phone}`;
-
-      return {
-        title:       `${selectedService} — ${CHURCH_NAME}`,
-        description,
-        location:    CHURCH_ADDRESS,
-        start,
-        end
-      };
-    }
-
-    function wireCalendarButtons() {
-      const event = buildCurrentEvent();
-
-      // Google Calendar link — just set the href, browser/OS handles the rest
-      calGoogleBtn.href = buildGoogleCalendarUrl(event);
-
-      // .ics download — rebuild on each click so it always reflects latest state
-      calIcsBtn.onclick = function() {
-        downloadIcsFile(event);
-        window.SDAToast?.('📅 Calendar file downloaded — open it to add the reminder.', 'success', 4000);
-      };
-    }
-
-    // Save the visit to the server. Fire-and-forget by design: the
-    // calendar buttons (Google Calendar / .ics) are the main thing the
-    // visitor came here for and already worked client-side with zero
-    // network dependency — saving to the church's visit log is a nice-to-have
-    // for the admin side, so a failed save should never block the visitor
-    // or show them a scary error for something they don't control.
-    async function saveVisitToServer() {
-      const name  = document.getElementById('visit-name').value.trim();
-      const phone = document.getElementById('visit-phone').value.trim();
-
-      try {
-        await fetch('/api/visits', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            date:    dateInput.value,
-            service: selectedService,
-            time:    selectedTime,
-            name,
-            phone
-          })
-        });
-      } catch (e) {
-        console.warn('[visit planner] could not save visit to server:', e);
-      }
-    }
-
-    step3Back.addEventListener('click', function() { goToStep(2); });
-
-    step3Done.addEventListener('click', function() {
-      saveVisitToServer();
-      window.SDAToast?.('✦ See you this Sabbath!', 'success', 3000);
-      closeModal();
-    });
-
-    /* ── Close triggers ── */
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(e) {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-    });
-
-    /* ── Wire the "Plan Your Visit" button ── */
-    var planBtn  = document.getElementById('plan-visit-btn');
-    if (planBtn) planBtn.addEventListener('click', openModal);
-
-    // Expose globally in case needed
-    window.openVisitModal  = openModal;
-    window.closeVisitModal = closeModal;
-  }
-
-})();
-</script>
-</body>
-</html>
+</body></html>

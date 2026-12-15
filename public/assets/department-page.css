@@ -73,7 +73,7 @@ body{
 }
 .dept-hero-icon .material-symbols-outlined{ font-size:28px; }
 .dept-hero h1{
-  font-family:'Fraunces', serif;
+  font-family:'Newsreader', serif;
   font-weight:600;
   font-size:clamp(30px, 4.5vw, 44px);
   color:#fff;
@@ -128,7 +128,7 @@ main{
   margin:0 0 6px;
 }
 .leader-name{
-  font-family:'Fraunces', serif;
+  font-family:'Newsreader', serif;
   font-weight:600;
   font-size:21px;
   color:var(--navy);
@@ -193,7 +193,7 @@ main{
 /* ── Info sections ── */
 .dept-section{ margin-top:46px; }
 .dept-section h2{
-  font-family:'Fraunces', serif;
+  font-family:'Newsreader', serif;
   font-weight:600;
   font-size:22px;
   color:var(--navy);

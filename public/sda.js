@@ -1,38 +1,4 @@
-/**
- * sda.js — Makeni Central SDA Church  v5
- * UI motion, interactions & enhancements
- *
- * CHANGES vs v4:
- *  § initDropdownNav — NEW §1b. Desktop dropdown nav (About/Youth/
- *    Ministries/Quick Links) moved here from copy-pasted inline scripts
- *    on index.html and pathfinders.html. Click/tap driven so touch
- *    devices work correctly; closes on outside click / Escape.
- *  § initMobileAccordion — NEW §1c. Mobile drawer accordion submenus,
- *    same de-duplication as above.
- *  § initNavbar — scroll handler now also toggles the `scrolled` class
- *    on <header> (drives the .nav-inner 80px→64px shrink defined in
- *    CSS), which previously only worked on pages that happened to carry
- *    their own inline scroll listener.
- *  § initHeroSlideshows — NEW §16b. Named hero slideshows (Pathfinders/
- *    AY/Adventurers) — auto-rotating bg slides with dot nav. Guarded,
- *    so safe to run globally; no-ops on pages without the markup.
- *  § initGenericSlideshows — NEW §16c. [data-slideshow] crossfade
- *    carousels used inside content sections (e.g. Honors on
- *    pathfinders.html).
- *
- *  IMPORTANT: this version supersedes the inline dropdown/accordion
- *  script that used to live inside index.html and the separate
- *  navigation script that used to live inside pathfinders.html.
- *  Both of those must be REMOVED from their pages now that sda.js
- *  owns this logic — see notes below the file.
- */
-
-'use strict';
-
-
-/* ═══════════════════════════════════════════════
-   MOTION PREFERENCE — checked once, used everywhere
-═══════════════════════════════════════════════ */
+/* Shared church controls. Navigation lives in assets/navigation.js. */
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SERMON_FALLBACK_PAGE_URL = 'https://www.facebook.com/profile.php?id=100091185906540';
 
@@ -45,21 +11,14 @@ document.addEventListener('DOMContentLoaded', init);
 function init() {
   loadSharedFooter();
   initResponsive();      // §17 — fluid type + mobile spacing
-  initNavbar();          // §1  — hamburger/drawer + scroll shrink
-  initDropdownNav();     // §1b — desktop dropdown nav
-  initMobileAccordion(); // §1c — mobile drawer accordion
-  initScrollReveal();    // §2
-  initHero();            // §3
   initCounters();        // §4
   initGiveButton();      // §5
   initRecentSermonModal();
-  initPageTransitions(); // §8
   initGoldDividers();    // §9
   initToast();           // §10
   initCopyEmail();       // §11
   initBackToTop();       // §13
   initImageShimmer();    // §14
-  initActiveNav();       // §15
   initHeroSlideshows();    // §16b — named page hero slideshows
   initGenericSlideshows(); // §16c — [data-slideshow] content carousels
 
@@ -222,277 +181,6 @@ function initResponsive() {
    §1. NAVBAR — scroll shrink / hide-on-scroll
        Hamburger / drawer wiring also lives here.
 ═══════════════════════════════════════════════ */
-function initNavbar() {
-  const header = document.querySelector('header');
-  if (!header) return;
-
-  header.style.transition = 'transform 0.35s cubic-bezier(.4,0,.2,1), box-shadow 0.3s ease, border-color 0.3s ease';
-
-  let lastScroll = 0;
-  let drawerOpen = false;
-
-  const drawer = document.getElementById('mobile-drawer');
-
-  const hamburger = document.getElementById('hamburger-btn');
-  if (hamburger && drawer) {
-    function setDrawerOpen(state) {
-      drawerOpen = state;
-      hamburger.classList.toggle('open', state);
-      hamburger.setAttribute('aria-expanded', String(state));
-      drawer.classList.toggle('open', state);
-      drawer.setAttribute('aria-hidden', String(!state));
-      document.body.style.overflow = state ? 'hidden' : '';
-    }
-
-    hamburger.addEventListener('click', () => setDrawerOpen(!drawerOpen));
-
-    document.addEventListener('click', e => {
-      if (drawerOpen && !hamburger.contains(e.target) && !drawer.contains(e.target))
-        setDrawerOpen(false);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && drawerOpen) { setDrawerOpen(false); hamburger.focus(); }
-    });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768 && drawerOpen) setDrawerOpen(false);
-      if (document.body.dataset.visitModalOpen || document.body.dataset.giveModalOpen) {
-        document.body.style.overflow = 'hidden';
-      }
-    }, { passive: true });
-
-    new MutationObserver(() => { drawerOpen = drawer.classList.contains('open'); })
-      .observe(drawer, { attributes: true, attributeFilter: ['class'] });
-  } else if (drawer) {
-    new MutationObserver(() => { drawerOpen = drawer.classList.contains('open'); })
-      .observe(drawer, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  /* Scroll shrink + hide */
-  const HIDE_THRESHOLD = window.innerWidth < 768 ? 80 : 120;
-
-  window.addEventListener('scroll', () => {
-    if (drawerOpen) return;
-    const y = window.scrollY;
-
-    // Drives .nav-inner 80px → 64px shrink (CSS: header.scrolled .nav-inner)
-    header.classList.toggle('scrolled', y > 40);
-
-    header.style.boxShadow         = y > 60 ? '0 4px 24px rgba(4,21,52,0.12)' : '';
-    header.style.borderBottomColor = y > 60 ? '#e6c364' : '';
-
-    if (!REDUCED_MOTION) {
-      if (y > lastScroll + 8 && y > HIDE_THRESHOLD) {
-        header.style.transform = 'translateY(-100%)';
-      } else if (y < lastScroll - 4) {
-        header.style.transform = 'translateY(0)';
-      }
-    }
-
-    lastScroll = y;
-  }, { passive: true });
-}
-
-
-/* ═══════════════════════════════════════════════
-   §1b. DESKTOP DROPDOWN NAV — About / Youth / Ministries / Quick Links
-   Click/tap driven (not just CSS :hover) so touch devices work
-   correctly. Consolidated here from the duplicated inline copies
-   that used to live in index.html and pathfinders.html.
-═══════════════════════════════════════════════ */
-function initDropdownNav() {
-  const navItems = document.querySelectorAll('.nav-item');
-  if (!navItems.length) return;
-
-  navItems.forEach(item => {
-    const trigger = item.querySelector('.nav-trigger');
-    if (!trigger) return; // plain links (Home, News) have no dropdown
-
-    trigger.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      const willOpen = !item.classList.contains('nav-open');
-      navItems.forEach(other => {
-        other.classList.remove('nav-open');
-        const t = other.querySelector('.nav-trigger');
-        if (t) t.setAttribute('aria-expanded', 'false');
-      });
-      if (willOpen) {
-        item.classList.add('nav-open');
-        trigger.setAttribute('aria-expanded', 'true');
-      }
-    });
-
-    item.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        item.classList.remove('nav-open');
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
-      }
-    });
-  });
-
-  document.addEventListener('click', e => {
-    navItems.forEach(item => {
-      if (!item.contains(e.target)) {
-        item.classList.remove('nav-open');
-        const t = item.querySelector('.nav-trigger');
-        if (t) t.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-}
-
-
-/* ═══════════════════════════════════════════════
-   §1c. MOBILE ACCORDION SUBMENUS — inside the drawer
-   (About / Youth / Ministries / Quick Links). Consolidated
-   here for the same reason as §1b.
-═══════════════════════════════════════════════ */
-function initMobileAccordion() {
-  const triggers = document.querySelectorAll('.mobile-drawer .accordion-trigger');
-  if (!triggers.length) return;
-
-  triggers.forEach(trigger => {
-    const panel = trigger.nextElementSibling;
-    trigger.addEventListener('click', () => {
-      const isOpen = trigger.classList.contains('open');
-
-      triggers.forEach(t => {
-        t.classList.remove('open');
-        t.setAttribute('aria-expanded', 'false');
-        if (t.nextElementSibling) t.nextElementSibling.style.maxHeight = null;
-      });
-
-      if (!isOpen) {
-        trigger.classList.add('open');
-        trigger.setAttribute('aria-expanded', 'true');
-        if (panel) panel.style.maxHeight = panel.scrollHeight + 'px';
-      }
-    });
-  });
-}
-
-
-/* ═══════════════════════════════════════════════
-   §2. SCROLL-REVEAL
-═══════════════════════════════════════════════ */
-function initScrollReveal() {
-  const s = document.createElement('style');
-  s.textContent = `
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.65s cubic-bezier(.4,0,.2,1), transform 0.65s cubic-bezier(.4,0,.2,1);
-      will-change: opacity, transform;
-    }
-    [data-reveal].revealed { opacity: 1; transform: translateY(0) !important; }
-    [data-reveal="left"]  { transform: translateX(-32px); }
-    [data-reveal="right"] { transform: translateX(32px); }
-    [data-reveal="scale"] { transform: scale(0.92); opacity: 0; }
-  `;
-  document.head.appendChild(s);
-
-  if (REDUCED_MOTION) {
-    document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
-    return;
-  }
-
-  const heroSection = document.querySelector('section:first-of-type');
-
-  const selectors = [
-    'section h2', 'section h3',
-    'article.discussion-card',
-    '.gold-divider',
-    '.sacred-shadow',
-    '.bg-white\\/5',
-    'section p.font-body-lg',
-  ];
-
-  selectors.forEach(sel => {
-    document.querySelectorAll(sel).forEach((el, i) => {
-      if (el.closest('header') || el.closest('footer'))  return;
-      if (heroSection && heroSection.contains(el))        return;
-      if (el.classList.contains('hero-animate'))          return;
-      if (el.hasAttribute('data-reveal'))                 return;
-      el.setAttribute('data-reveal', 'up');
-      el.style.transitionDelay = `${Math.min(i * 50, 300)}ms`;
-    });
-  });
-
-  document.querySelectorAll('.grid .rounded-xl:not(header .rounded-xl):not(footer .rounded-xl)').forEach((el, i) => {
-    if (el.closest('header') || el.closest('footer'))  return;
-    if (heroSection && heroSection.contains(el))        return;
-    if (el.hasAttribute('data-reveal'))                 return;
-    el.setAttribute('data-reveal', 'up');
-    el.style.transitionDelay = `${Math.min(i * 80, 300)}ms`;
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-}
-
-
-/* ═══════════════════════════════════════════════
-   §3. HERO — entrance animation + Ken Burns + parallax
-═══════════════════════════════════════════════ */
-function initHero() {
-  const hero = document.querySelector('section:first-of-type');
-  if (!hero) return;
-
-  const heroTitle = hero.querySelector('h1, h2');
-  const heroSub   = hero.querySelector('p');
-  const heroBtns  = [...hero.querySelectorAll('button, a[class*="bg-primary"], a[class*="bg-secondary"]')];
-
-  const s = document.createElement('style');
-  s.textContent = `
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero-animate {
-      animation: heroFadeUp 0.9s cubic-bezier(.4,0,.2,1) both;
-    }
-    @keyframes kenBurns {
-      from { transform: scale(1); }
-      to   { transform: scale(1.08); }
-    }
-    .hero-bg-animate {
-      animation: kenBurns 14s ease-out forwards;
-      will-change: transform;
-    }
-  `;
-  document.head.appendChild(s);
-
-  if (!REDUCED_MOTION) {
-    [heroTitle, heroSub, ...heroBtns].forEach((el, i) => {
-      if (!el) return;
-      el.classList.add('hero-animate');
-      el.style.animationDelay = `${0.2 + i * 0.15}s`;
-    });
-
-    const bgDiv = hero.querySelector('[style*="background-image"], [data-cloudinary-background]');
-    const bgImg = hero.querySelector('img');
-    if (bgDiv) bgDiv.classList.add('hero-bg-animate');
-    else if (bgImg) bgImg.classList.add('hero-bg-animate');
-
-    const parallaxTarget = bgDiv || bgImg;
-    if (parallaxTarget && window.innerWidth >= 768) {
-      window.addEventListener('scroll', () => {
-        parallaxTarget.style.transform = `translateY(${window.scrollY * 0.18}px) scale(1.08)`;
-      }, { passive: true });
-    }
-  }
-}
-
-
-/* ═══════════════════════════════════════════════
-   §4. ANIMATED COUNTERS
-═══════════════════════════════════════════════ */
 function initCounters() {
   function animateCount(el) {
     const raw    = el.textContent.replace(/[^0-9.]/g, '');
@@ -604,7 +292,7 @@ function initGiveButton() {
   modal.innerHTML = `
     <div id="give-modal-box">
       <button class="modal-close-give" aria-label="Close">✕</button>
-      <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#041534;margin-bottom:6px;">
+      <h2 style="font-family:'Newsreader',serif;font-size:26px;font-weight:700;color:#041534;margin-bottom:6px;">
         Coming Soon
       </h2>
     </div>`;
@@ -671,7 +359,7 @@ function initRecentSermonModal() {
     #recent-sermon-modal.active .sermon-modal-box { transform: translateY(0); }
     #recent-sermon-modal .sermon-modal-title {
       margin: 0 48px 18px 0; color: #041534;
-      font: 700 24px/1.2 'Playfair Display', serif;
+      font: 700 24px/1.2 'Newsreader', serif;
     }
     #recent-sermon-modal .sermon-video-title {
       margin: -6px 0 16px; color: #334155; font: inherit;
@@ -983,50 +671,6 @@ function initRecentSermonModal() {
 /* ═══════════════════════════════════════════════
    §8. SMOOTH PAGE TRANSITIONS
 ═══════════════════════════════════════════════ */
-function initPageTransitions() {
-  if (REDUCED_MOTION) return;
-
-  const overlay = document.createElement('div');
-  overlay.id = 'page-transition';
-  overlay.style.cssText = `
-    position:fixed;inset:0;z-index:99999;
-    background:#041534;
-    transform:scaleY(0);transform-origin:bottom;
-    transition:transform 0.45s cubic-bezier(.76,0,.24,1);
-    pointer-events:none;
-  `;
-  document.body.appendChild(overlay);
-
-  const entry = document.createElement('div');
-  entry.style.cssText = `
-    position:fixed;inset:0;z-index:99998;
-    background:#041534;
-    transform:scaleY(1);transform-origin:top;
-    transition:transform 0.5s cubic-bezier(.76,0,.24,1) 0.1s;
-    pointer-events:none;
-  `;
-  document.body.appendChild(entry);
-
-  requestAnimationFrame(() => requestAnimationFrame(() => { entry.style.transform = 'scaleY(0)'; }));
-  entry.addEventListener('transitionend', () => entry.remove());
-
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (!a) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto') ||
-        href.startsWith('http') || a.target === '_blank') return;
-    e.preventDefault();
-    overlay.style.transformOrigin = 'bottom';
-    overlay.style.transform = 'scaleY(1)';
-    overlay.addEventListener('transitionend', () => { window.location.href = href; }, { once: true });
-  });
-}
-
-
-/* ═══════════════════════════════════════════════
-   §9. GOLD DIVIDERS — animate width on scroll
-═══════════════════════════════════════════════ */
 function initGoldDividers() {
   document.querySelectorAll('.gold-divider').forEach(el => {
     if (REDUCED_MOTION) { el.style.width = '60px'; return; }
@@ -1113,7 +757,7 @@ function initBackToTop() {
 
   const btn = document.createElement('button');
   btn.innerHTML = `<span class="material-symbols-outlined">arrow_upward</span>`;
-  btn.setAttribute('aria-label', 'Back to top');
+  btn.setAttribute('aria-label', 'Back to top'); btn.tabIndex = -1;
   btn.style.cssText = `
     position:fixed;
     bottom:${isYouth ? '100px' : '90px'};
@@ -1131,6 +775,7 @@ function initBackToTop() {
 
   window.addEventListener('scroll', () => {
     const visible           = window.scrollY > 400;
+    btn.tabIndex = visible ? 0 : -1;
     btn.style.opacity       = visible ? '1' : '0';
     btn.style.pointerEvents = visible ? 'auto' : 'none';
   }, { passive: true });
@@ -1176,35 +821,6 @@ function initImageShimmer() {
 
 /* ═══════════════════════════════════════════════
    §15. ACTIVE NAV LINK HIGHLIGHTER
-═══════════════════════════════════════════════ */
-function initActiveNav() {
-  const page    = document.body.dataset.page || '';
-  const pathMap = {
-    index:    ['index.html', '/'],
-    kids:     ['kids.html'],
-    youth:    ['youth.html'],
-    building: ['building.html'],
-  };
-  const matches = pathMap[page] || [];
-
-  document.querySelectorAll('header nav a, .mobile-drawer nav a').forEach(a => {
-    const href = a.getAttribute('href') || '';
-    const isActive = href === '#' || matches.some(m => href.endsWith(m));
-    if (isActive) {
-      a.classList.add('text-primary', 'border-b-2', 'border-secondary', 'pb-1');
-      a.classList.remove('text-on-surface-variant');
-    } else {
-      a.classList.remove('text-primary', 'border-b-2', 'border-secondary', 'pb-1');
-    }
-  });
-}
-
-
-/* ═══════════════════════════════════════════════
-   §16b. NAMED HERO SLIDESHOWS — Pathfinders/AY/Adventurers
-   Auto-rotating bg slides with dot navigation. Guarded, so
-   safe to run globally: no-ops on pages without the matching
-   markup. Add one initNamedHeroSlideshow() call per page below.
 ═══════════════════════════════════════════════ */
 function initNamedHeroSlideshow(rootId, dotsId) {
   const root = document.getElementById(rootId);

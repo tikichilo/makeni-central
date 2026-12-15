@@ -42,7 +42,7 @@
     .site-footer-brand-name {
       margin: 0;
       color: #fff;
-      font: 600 22px/1.2 Fraunces, Georgia, serif;
+      font: 600 22px/1.2 Newsreader, Georgia, serif;
     }
     .site-footer-kicker {
       margin: 0;
@@ -97,13 +97,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      margin-top: 54px;
+      margin-top: 24px;
       padding-top: 22px;
       border-top: 1px solid rgba(255,255,255,.14);
     }
     .site-footer-bottom p {
       margin: 0;
-      color: rgba(255,255,255,.5);
+      color: rgba(255,255,255,.72);
       font: 400 12px/1.5 Inter, sans-serif;
     }
     .site-footer-bottom a { color: rgba(255,255,255,.55); font-size: 12px; }
@@ -127,9 +127,9 @@
     <div class="site-footer-inner">
       <div class="site-footer-grid">
         <div class="site-footer-brand">
-          <span class="site-footer-mark" aria-hidden="true"><span class="material-symbols-outlined">church</span></span>
+          <a class="mc-brand" href="index.html" aria-label="Makeni Central Seventh-day Adventist Church home"><img alt="" width="51" height="46" src="assets/mark.png"><span>Makeni Central<small>Seventh-day Adventist Church</small></span></a>
           <div>
-            <p class="site-footer-brand-name">Makeni Central Church</p>
+            
             <p class="site-footer-kicker">A community of faith, service, and hope in Lusaka, Zambia.</p>
           </div>
         </div>
@@ -137,7 +137,7 @@
         <nav aria-label="Footer explore links">
           <h2 class="site-footer-heading">Explore</h2>
           <ul class="site-footer-list" role="list">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">Home</a></li><li><a href="leaders.html">Our leaders</a></li><li><a href="beliefs.html">Our beliefs</a></li>
             <li><a href="index.html#gallery">Gallery</a></li>
             <li><a href="news.html">News</a></li>
             <li><a href="departments.html">Ministries</a></li>
@@ -150,7 +150,7 @@
             <li><a href="index.html#service-times">Service Times</a></li>
             <li><a href="youth.html">Youth Board</a></li>
             <li><a href="building.html">New Building</a></li>
-            <li><a href="index.html#plan-visit-btn">Plan a Visit</a></li>
+            <li><a href="index.html#visit">Plan a Visit</a></li>
           </ul>
         </nav>
 
@@ -176,7 +176,12 @@
         </div>
       </div>
 
-      <div class="site-footer-bottom">
+      <nav class="mc-resources" id="resources" aria-label="Adventist resources">
+    <a href="https://adventist.org" target="_blank" rel="noopener noreferrer">General Conference ↗</a>
+    <a href="https://sidadventist.org" target="_blank" rel="noopener noreferrer">Southern Africa-Indian Ocean Division ↗</a>
+    <a href="https://szu.adventist.org" target="_blank" rel="noopener noreferrer">Southern Zambia Union Conference ↗</a>
+    <a href="https://lusakaconference.adventisthost.org" target="_blank" rel="noopener noreferrer">Lusaka Conference ↗</a>
+  </nav><div class="site-footer-bottom">
         <p>&copy; <span data-footer-year></span> Makeni Central Church. All rights reserved.</p>
         <a href="developer.html">Website by the Makeni Central team</a>
       </div>
