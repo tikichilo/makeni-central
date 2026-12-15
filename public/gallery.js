@@ -33,7 +33,7 @@
   const localSet = [
     ['worship','Worship at Makeni Central','images/inside ch3.jpg'],
     ['youth','The Adventurer Club','images/adven6.jpg'],
-    ['community','Dorcas ministry','dorcas/dorc6.jpg'],
+    ['community','Dorcas Society','dorcas/dorc6.jpg'],
     ['events','Vacation Bible School','slideshow/IMG-20260812-WA0030.jpg'],
     ['youth','Pathfinders on parade','images/path3.jpg'],
     ['worship','Together on Sabbath','images/inside ch.jpg']

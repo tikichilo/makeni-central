@@ -39,7 +39,7 @@ Compiled CSS and locally served fonts and scripts are included. Run `npm run bui
 - Keep `public/image-map.json` with the existing Cloudinary mapping. Preserve `public/images`, `public/slideshow` and `public/dorcas`. The original media migration script remains an optional maintenance tool. Starting the app does not run it.
 - The opening sunset and cross image is an illustration. Its responsive versions live in `public/assets/dawn.webp` and `public/assets/dawn-sm.webp`. Subsequent slides use church photographs, with the remote collection rotating in after the first cycle.
 - `public/gallery.js` uses local photos when the gallery has no entries or the API is unavailable. Once entries exist, the server gallery takes priority. The Sabbath School section keeps its built-in lesson and a link to the current source when the weekly feed is unavailable.
-- Update the search index in `public/assets/directory.json` if you add pages. The new Men's Ministries page draws on the supplied ministry description. Check names, contact numbers and service times before publishing.
+- Update the search index in `public/assets/directory.json` if you add pages. The AMO page draws on the supplied ministry description. Check names, contact numbers and service times before publishing.
 
 ## Changes and verification
 
