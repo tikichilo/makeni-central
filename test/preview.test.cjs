@@ -44,6 +44,12 @@ test('preview rejects writes and does not serve application source', async () =>
   }
 });
 
+test('preview reports that live Facebook sermons are unavailable', async () => {
+  const response = await fetch(base+'/api/sermons');
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'PREVIEW');
+});
+
 test('search links point to existing pages and sections', async () => {
   const directory = await (await fetch(base+'/assets/directory.json')).json();
   assert.ok(directory.length >= 27);

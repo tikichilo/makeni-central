@@ -13,6 +13,7 @@ app.use((req, res, next) => {
 app.get(['/api/announcements','/api/discussions','/api/events','/api/recaps','/api/gallery','/api/leaders'], (req,res) => res.json([]));
 app.get('/api/hero-slideshow', (req,res) => res.json({images:[]}));
 app.get('/api/events/featured', (req,res) => res.json(null));
+app.get('/api/sermons', (req,res) => res.status(503).json({error:'Live sermons are unavailable in the local preview.',code:'PREVIEW'}));
 app.get(['/api/daily-lesson','/api/lesson','/api/recent-sermon','/api/theme','/api/facebook-live'], (req,res) => res.json({}));
 app.use('/api', (req,res) => res.status(503).json({error:'Live data is unavailable in the local preview.'}));
 app.use(express.static(root, {extensions:['html'], redirect:false, cacheControl:false}));

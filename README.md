@@ -11,7 +11,7 @@ npm ci
 npm run preview
 ```
 
-Visit [http://127.0.0.1:4173](http://127.0.0.1:4173). Stop the preview with Ctrl+C. You can run both websites' previews at once. The preview listens on your computer only, ignores `.env`, serves pages from `public` and rejects all submissions. Some photos and embedded maps may still request online content.
+Visit [http://127.0.0.1:4173](http://127.0.0.1:4173). Stop the preview with Ctrl+C. You can run both websites' previews at once. The preview listens on your computer only, ignores `.env`, serves pages from `public` and rejects all submissions. Live Facebook sermons are unavailable here; use the full server to load them. Some photos and embedded maps may still request online content.
 
 ## Run the full application
 
@@ -30,9 +30,11 @@ Compiled CSS and locally served fonts and scripts are included. Run `npm run bui
 | `MONGO_URI` | Existing MongoDB database |
 | `ADMIN_PASSWORD`, `ADMIN_TOKEN_SECRET` | Existing administrative API. Use at least 32 random characters for the token secret. |
 | `CLOUDINARY_URL` or `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` | Uploads for gallery, posters and recaps |
-| `FACEBOOK_PAGE_ID`, `FACEBOOK_ACCESS_TOKEN` | Live and recent sermon connections |
+| `FACEBOOK_PAGE_ID`, `FACEBOOK_ACCESS_TOKEN` | Facebook live status and recent sermon videos |
 | `ALLOWED_ORIGINS` | Comma-separated extra origins if your admin interface runs elsewhere |
 | `PORT`, `NODE_ENV` | Runtime settings |
+
+The Sermons list needs a valid Facebook Page access token with permission to read the Page's videos and posts. If the token is revoked or becomes invalid, replace it in the server's environment settings and restart the app. Keep the token server-side; never add it to browser code.
 
 ## Media and content
 

@@ -370,21 +370,36 @@ function initRecentSermonModal() {
       width: 100%; max-width: 100%; min-width: 0;
       aspect-ratio: 16 / 9; overflow: hidden; background: #000;
     }
-    #recent-sermon-modal .sermon-video-frame.is-page {
-      display: flex; align-items: center; justify-content: center;
-      height: min(60vh, 460px); min-height: 220px; aspect-ratio: auto;
-      background: #f1f5f9;
-    }
     #recent-sermon-modal .sermon-video-frame iframe {
       display: block; box-sizing: border-box; width: 100%; max-width: 100%;
       height: 100%; border: 0;
     }
-    #recent-sermon-modal .sermon-video-frame.is-page iframe {
-      width: min(500px, 100%); height: min(400px, calc(60vh - 56px));
-      min-height: 180px; flex: none;
-    }
     #recent-sermon-modal .sermon-video-actions {
       margin-top: 12px; text-align: center;
+    }
+    #recent-sermon-modal .sermon-video-library {
+      margin-top: 20px;
+    }
+    #recent-sermon-modal .sermon-video-library h3 {
+      margin: 0 0 8px; color: #041534; font-size: 16px;
+    }
+    #recent-sermon-modal .sermon-video-list {
+      display: grid; gap: 8px; max-height: 220px; overflow-y: auto;
+    }
+    #recent-sermon-modal .sermon-video-list button {
+      display: grid; gap: 3px; width: 100%; padding: 10px 12px;
+      border: 1px solid #dce4ef; border-radius: 8px; color: #041534;
+      background: #fff; text-align: left; cursor: pointer;
+    }
+    #recent-sermon-modal .sermon-video-list button:hover,
+    #recent-sermon-modal .sermon-video-list button[aria-pressed="true"] {
+      border-color: #755b00; background: #fff9e6;
+    }
+    #recent-sermon-modal .sermon-video-list button:focus-visible {
+      outline: 3px solid #755b00; outline-offset: 2px;
+    }
+    #recent-sermon-modal .sermon-video-date {
+      color: #64748b; font-size: 13px;
     }
     #recent-sermon-modal .sermon-watch-link {
       color: #174ea6; font-weight: 600; text-decoration: underline;
@@ -409,12 +424,6 @@ function initRecentSermonModal() {
         max-height: calc(100vh - 24px); padding: 48px 12px 12px; border-radius: 12px;
       }
       #recent-sermon-modal .sermon-modal-title { margin-bottom: 12px; font-size: 20px; }
-      #recent-sermon-modal .sermon-video-frame.is-page {
-        height: min(60vh, 400px); min-height: 210px;
-      }
-      #recent-sermon-modal .sermon-video-frame.is-page iframe {
-        height: min(340px, calc(60vh - 64px)); min-height: 170px;
-      }
     }
     @media (prefers-reduced-motion: reduce) {
       #recent-sermon-modal, #recent-sermon-modal .sermon-modal-box { transition: none; }
@@ -435,6 +444,10 @@ function initRecentSermonModal() {
       <p class="sermon-video-title" hidden></p>
       <div class="sermon-video-frame"></div>
       <div class="sermon-video-actions" hidden></div>
+      <section class="sermon-video-library" aria-label="Recent sermons" hidden>
+        <h3>Recent sermons</h3>
+        <div class="sermon-video-list"></div>
+      </section>
     </div>`;
   document.body.appendChild(modal);
 
@@ -442,11 +455,14 @@ function initRecentSermonModal() {
   const videoFrame = modal.querySelector('.sermon-video-frame');
   const videoTitle = modal.querySelector('.sermon-video-title');
   const videoActions = modal.querySelector('.sermon-video-actions');
+  const videoLibrary = modal.querySelector('.sermon-video-library');
+  const videoList = modal.querySelector('.sermon-video-list');
   let previousOverflow = '';
   let lastTrigger = null;
   let requestId = 0;
   let controller = null;
   let playerLoadTimeout = null;
+  let currentSermons = [];
 
   function getFacebookUrl(value, allowWatch = false) {
     try {
@@ -465,17 +481,7 @@ function initRecentSermonModal() {
   }
 
   function normalizeFacebookVideoUrl(value) {
-    const validUrl = getFacebookUrl(value, true);
-    if (!validUrl) return null;
-
-    const url = new URL(validUrl);
-    const pathVideoId = url.pathname.match(/\/(?:videos?|reel)\/(?:[^/]+\/)?(\d+)(?:\/|$)/i);
-    const videoId = url.searchParams.get('v') || pathVideoId?.[1];
-    if (!videoId) return url.href;
-
-    const normalized = new URL('https://www.facebook.com/watch/');
-    normalized.searchParams.set('v', videoId);
-    return normalized.href;
+    return getFacebookUrl(value, true);
   }
 
   function setWatchLink(url) {
@@ -502,40 +508,20 @@ function initRecentSermonModal() {
     placeholder.className = 'sermon-placeholder';
     placeholder.setAttribute('role', 'status');
     placeholder.textContent = message;
-    videoFrame.classList.remove('is-page');
     videoFrame.replaceChildren(placeholder);
     videoActions.replaceChildren();
     videoActions.hidden = true;
   }
 
-  function showPagePlugin(videoUrl = null) {
+  function showFacebookFallback(message, videoUrl = SERMON_FALLBACK_PAGE_URL) {
     clearPlayerLoadTimeout();
-    const pageUrl = getFacebookUrl(SERMON_FALLBACK_PAGE_URL);
-    if (!pageUrl) {
-      showMessage('Sermons are temporarily unavailable. Please visit the church Facebook Page.');
-      return;
-    }
-
-    const iframe = document.createElement('iframe');
-    const pluginUrl = new URL('https://www.facebook.com/plugins/page.php');
-    pluginUrl.searchParams.set('href', pageUrl);
-    pluginUrl.searchParams.set('tabs', 'timeline');
-    pluginUrl.searchParams.set('width', '500');
-    pluginUrl.searchParams.set('height', '400');
-    pluginUrl.searchParams.set('small_header', 'true');
-    pluginUrl.searchParams.set('adapt_container_width', 'true');
-    pluginUrl.searchParams.set('hide_cover', 'false');
-    pluginUrl.searchParams.set('show_facepile', 'false');
-    iframe.src = pluginUrl.href;
-    iframe.title = 'Makeni Central SDA Church Facebook Page';
-    iframe.loading = 'lazy';
-    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-    videoFrame.classList.add('is-page');
-    videoFrame.replaceChildren(iframe);
-    setWatchLink(videoUrl || pageUrl);
+    showMessage(message);
+    const safeUrl = getFacebookUrl(videoUrl, true);
+    if (safeUrl) setWatchLink(safeUrl);
   }
 
   function showVideoPlayer(videoUrl, currentRequestId) {
+    clearPlayerLoadTimeout();
     const iframe = document.createElement('iframe');
     const pluginUrl = new URL('https://www.facebook.com/plugins/video.php');
     pluginUrl.searchParams.set('href', videoUrl);
@@ -549,26 +535,70 @@ function initRecentSermonModal() {
       : 'Sermon video from Makeni Central SDA Church';
     iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
-    iframe.addEventListener('load', clearPlayerLoadTimeout, { once: true });
+    iframe.addEventListener('load', () => {
+      if (videoFrame.contains(iframe)) clearPlayerLoadTimeout();
+    }, { once: true });
     iframe.addEventListener('error', () => {
       if (currentRequestId === requestId && videoFrame.contains(iframe)) {
-        showPagePlugin(videoUrl);
+        showFacebookFallback('This sermon video could not be played here. You can watch it on Facebook.', videoUrl);
       }
     }, { once: true });
 
-    videoFrame.classList.remove('is-page');
     videoFrame.replaceChildren(iframe);
     setWatchLink(videoUrl);
     playerLoadTimeout = window.setTimeout(() => {
       if (currentRequestId === requestId && videoFrame.contains(iframe)) {
-        showPagePlugin(videoUrl);
+        showFacebookFallback('This sermon video is taking too long to load. You can watch it on Facebook.', videoUrl);
       }
     }, 12000);
   }
 
+  function playSermon(index, currentRequestId) {
+    const sermon = currentSermons[index];
+    if (!sermon || currentRequestId !== requestId) return;
+    videoTitle.textContent = sermon.title;
+    videoTitle.hidden = false;
+    videoList.querySelectorAll('button[data-sermon-index]').forEach((button, buttonIndex) => {
+      button.setAttribute('aria-pressed', String(buttonIndex === index));
+    });
+    showVideoPlayer(sermon.url, currentRequestId);
+  }
+
+  function renderSermonList(sermons, currentRequestId) {
+    currentSermons = sermons;
+    videoList.replaceChildren();
+    sermons.forEach((sermon, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.sermonIndex = String(index);
+      button.setAttribute('aria-pressed', 'false');
+
+      const title = document.createElement('span');
+      title.textContent = sermon.title;
+      button.appendChild(title);
+
+      if (sermon.createdAt) {
+        const date = new Date(sermon.createdAt);
+        if (!Number.isNaN(date.getTime())) {
+          const time = document.createElement('time');
+          time.className = 'sermon-video-date';
+          time.dateTime = date.toISOString();
+          time.textContent = new Intl.DateTimeFormat(undefined, {
+            dateStyle: 'medium'
+          }).format(date);
+          button.appendChild(time);
+        }
+      }
+
+      videoList.appendChild(button);
+    });
+    videoLibrary.hidden = !sermons.length;
+    playSermon(0, currentRequestId);
+  }
+
   async function loadSermon(currentRequestId, currentController) {
     try {
-      const response = await fetch('/api/recent-sermon', {
+      const response = await fetch('/api/sermons', {
         headers: { Accept: 'application/json' },
         signal: currentController.signal,
       });
@@ -578,24 +608,45 @@ function initRecentSermonModal() {
       } catch {
         data = null;
       }
-      console.log('[recent-sermon] HTTP status:', response.status, 'URL:', data?.url || '(none)');
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
-      if (!data) throw new Error('Invalid response from recent-sermon endpoint');
+      console.log('[sermons] HTTP status:', response.status);
+      if (!response.ok) {
+        const error = new Error(data?.error || `Request failed (${response.status})`);
+        error.code = data?.code;
+        throw error;
+      }
+      if (!data || !Array.isArray(data.sermons)) throw new Error('Invalid response from sermons endpoint');
 
-      const videoUrl = normalizeFacebookVideoUrl(data.url);
-      if (!videoUrl) throw new Error('Invalid sermon video URL');
       if (currentRequestId !== requestId || !modal.classList.contains('active')) return;
-
-      videoTitle.textContent = typeof data.title === 'string' ? data.title.trim() : '';
-      videoTitle.hidden = !videoTitle.textContent;
-      showVideoPlayer(videoUrl, currentRequestId);
+      const sermons = data.sermons.map(sermon => {
+        if (!sermon || typeof sermon !== 'object') return null;
+        const url = normalizeFacebookVideoUrl(sermon.url);
+        if (!url) return null;
+        return {
+          url,
+          title: typeof sermon.title === 'string' && sermon.title.trim()
+            ? sermon.title.trim()
+            : 'Recent Sermon',
+          createdAt: typeof sermon.createdAt === 'string' ? sermon.createdAt : null
+        };
+      }).filter(Boolean);
+      if (!sermons.length) throw new Error('No playable sermon videos were returned');
+      renderSermonList(sermons, currentRequestId);
     } catch (error) {
       if (error.name === 'AbortError' || currentRequestId !== requestId ||
           !modal.classList.contains('active')) return;
-      console.warn('[recent-sermon] Using Page plugin fallback:', error.message);
+      console.warn('[sermons] Could not load sermon videos:', error.message);
+      currentSermons = [];
+      videoLibrary.hidden = true;
+      videoList.replaceChildren();
       videoTitle.hidden = true;
       videoTitle.textContent = '';
-      showPagePlugin();
+      let message = 'Sermon videos could not be loaded right now. Please try again later.';
+      if (error.code === 'FACEBOOK_AUTH') {
+        message = 'The Facebook connection has expired. Please ask the site administrator to reconnect it.';
+      } else if (error.code === 'PREVIEW') {
+        message = 'Live sermon videos are unavailable in the read-only preview. Start the full server to load them.';
+      }
+      showFacebookFallback(message);
     }
   }
 
@@ -613,9 +664,12 @@ function initRecentSermonModal() {
     modal.setAttribute('aria-hidden', 'false');
     videoTitle.hidden = true;
     videoTitle.textContent = '';
+    currentSermons = [];
+    videoLibrary.hidden = true;
+    videoList.replaceChildren();
     videoActions.replaceChildren();
     videoActions.hidden = true;
-    showMessage('Loading the latest sermon…');
+    showMessage('Loading sermons…');
     closeButton.focus();
     loadSermon(currentRequestId, controller);
   }
@@ -629,9 +683,11 @@ function initRecentSermonModal() {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     videoFrame.replaceChildren();
-    videoFrame.classList.remove('is-page');
     videoTitle.hidden = true;
     videoTitle.textContent = '';
+    currentSermons = [];
+    videoLibrary.hidden = true;
+    videoList.replaceChildren();
     videoActions.replaceChildren();
     videoActions.hidden = true;
     document.body.style.overflow = previousOverflow;
@@ -640,6 +696,11 @@ function initRecentSermonModal() {
 
   triggers.forEach(trigger => {
     trigger.addEventListener('click', () => openModal(trigger));
+  });
+  videoList.addEventListener('click', event => {
+    const button = event.target.closest('button[data-sermon-index]');
+    if (!button || !videoList.contains(button)) return;
+    playSermon(Number(button.dataset.sermonIndex), requestId);
   });
   closeButton.addEventListener('click', closeModal);
   modal.addEventListener('click', event => {
